@@ -4,28 +4,28 @@
 
 # Provides bash completion for "nvim".
 
-if [[ -n ${BASH_COMPLETION_VERSINFO[*]} ]] \
-    && ((BASH_COMPLETION_VERSINFO[0] > 2 || (\
-    BASH_COMPLETION_VERSINFO[0] == 2 && BASH_COMPLETION_VERSINFO[1] >= 12))); then
+if [[ -n ${BASH_COMPLETION_VERSINFO[*]} ]] &&
+       ((BASH_COMPLETION_VERSINFO[0] > 2 || (\
+  BASH_COMPLETION_VERSINFO[0] == 2 && BASH_COMPLETION_VERSINFO[1] >= 12))); then
     # use bash-completion >= 2.12
     _comp_nvim() {
-        local cur prev words cword
+        local cur prev
         _comp_initialize -n : -- "$@" || return
 
         case "$prev" in
             --listen | --server)
                 _comp_compgen_filedir
 
-                if [[ "$cur" != /* ]]; then
+                if [[ $cur != /*   ]]; then
                     _comp_compgen_ip_addresses -a
                     compopt -o nospace
-                fi
+        fi
 
                 return
                 ;;
-        esac
+    esac
 
-        if [[ "$cur" =~ ^- ]]; then
+        if [[ $cur =~ ^-   ]]; then
             # Infers args from "nvim --help".
             _comp_compgen_help
             _comp_compgen -a -- -W "-c -Es -v -h"
@@ -35,14 +35,14 @@ if [[ -n ${BASH_COMPLETION_VERSINFO[*]} ]] \
                     -o | -O | -p | -V)
                         compopt -o nospace
                         ;;
-                esac
-            fi
+        esac
+      fi
             return
-        fi
+    fi
 
         _comp_compgen_filedir
-    } \
-        && complete -F _comp_nvim nvim
+  }     &&
+           complete -F _comp_nvim nvim
 else
     _comp_nvim() {
         local cur prev opts
@@ -79,7 +79,7 @@ else
       --startuptime
       "
 
-        if [[ "$cur" =~ ^- ]]; then
+        if [[ $cur =~ ^-   ]]; then
             # shellcheck disable=SC2207
             COMPREPLY=($(compgen -W "$opts" -- "$cur"))
 
@@ -88,20 +88,20 @@ else
                     -o | -O | -p | -V)
                         compopt -o nospace
                         ;;
-                esac
-            fi
+        esac
+      fi
             return
-        fi
+    fi
 
         compopt -o default -o bashdefault
-    } \
-        && complete -F _comp_nvim nvim
+  }     &&
+           complete -F _comp_nvim nvim
 fi
 
 # aliases are not expanded by default during completion.
 for cmd in vi vim; do
-    [[ "$(alias $cmd 2> /dev/null)" == "alias $cmd='nvim'" ]] \
-        && type -f _comp_nvim > /dev/null 2>&1 \
-        && ! complete -p $cmd > /dev/null 2>&1 \
-        && complete -F _comp_nvim $cmd
+    [[ "$(alias $cmd 2> /dev/null)" == "alias $cmd='nvim'" ]] &&
+           type -f _comp_nvim > /dev/null 2>&1 &&
+           ! complete -p $cmd > /dev/null 2>&1 &&
+           complete -F _comp_nvim $cmd
 done

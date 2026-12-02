@@ -1,8 +1,6 @@
 ! _cmd 'nproc' && return
 
 NPROC="$(nproc)"
-export NPROC
+MAKEFLAGS="-j${NPROC} -l$((NPROC + 1))"
 
-MAKEFLAGS="-j${NPROC} -l$(( NPROC + 1 ))"
-export MAKEFLAGS
-
+export MAKEFLAGS NPROC

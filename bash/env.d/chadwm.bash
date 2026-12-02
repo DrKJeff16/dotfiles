@@ -1,9 +1,8 @@
-if [[ "$UID" == 0 ]] || ! [[ -d "$HOME/.config/chadwm" ]] || ! [[ -x "$HOME/.config/chadwm/scripts/run.sh" ]]; then
+if [[ $- != *i* ]] || [[ $UID == 0   ]] || ! [[ -d "$HOME/.config/chadwm" ]] || ! [[ -x "$HOME/.config/chadwm/scripts/run.sh" ]]; then
     return
 fi
 
 export CHADWM_CFG="$HOME/.config/chadwm"
 
-[[ $- != *i* ]] && return
-! [[ -d "$HOME/.config/eww" ]] && cp -r "$CHADWM_CFG/eww" "$HOME/.config/eww"
-! [[ -f "$HOME/.Xresources" ]] && cp -r "$CHADWM_CFG/.Xresources" "$HOME"
+! [[ -d "$HOME/.config/eww" ]] && command cp -r "$CHADWM_CFG/eww" "$HOME/.config/eww"
+! [[ -f "$HOME/.Xresources" ]] && command cp -r "$CHADWM_CFG/.Xresources" "$HOME"

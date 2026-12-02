@@ -1,7 +1,7 @@
 # ---------------TERMINAL EMULATORS---------------
 # TODO: Add More Terminal Emulators
 
-[[ "$UID" == 0 ]] && return
+[[ $UID == 0   ]] && return
 
 if _cmd 'kitty'; then
     export KITTY_CFG_D="$HOME/.config/kitty"

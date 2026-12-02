@@ -1,224 +1,224 @@
 #
 # ~/.bash_functions
 #
-# shellcheck disable=1090,2044,2207
+# shellcheck disable=1090,2044,2016,2207
 
 _cmd_exec() {
-    [[ $# -eq 0 ]] && return 127
-    ! _cmd "$1" && return 1
+  [[ $# -eq 0 ]] && return 127
+  ! _cmd "$1" && return 1
 
-    local CMD_ARR=("$@")
-    local CMD_STR=""
-    for ARGV in "${CMD_ARR[@]}"; do
-        if [[ -z "$CMD_STR" ]]; then
-            CMD_STR+="$ARGV"
-        else
-            CMD_STR+=" $ARGV"
-        fi
-    done
-    eval "$CMD_STR"
-    return $?
+  local CMD_ARR=("$@")
+  local CMD_STR=""
+  for ARGV in "${CMD_ARR[@]}"; do
+    if [[ -z $CMD_STR ]]; then
+      CMD_STR+="$ARGV"
+    else
+      CMD_STR+=" $ARGV"
+    fi
+  done
+  eval "$CMD_STR"
+  return $?
 }
 export -f _cmd_exec
 
 _file_not_empty() {
-    [[ $# -eq 0 ]] && return 127
+  [[ $# -eq 0 ]] && return 127
 
-    _is_file "$1" || return 1
-    [[ -s "$1" ]] || return 1
-    return 0
+  _is_file "$1" || return 1
+  [[ -s $1 ]] || return 1
+  return 0
 }
 export -f _file_not_empty
 complete -A file _file_not_empty
 
 _file_writeable() {
-    [[ $# -eq 0 ]] && return 127
+  [[ $# -eq 0 ]] && return 127
 
-    _is_file "$1" || return 1
-    [[ -w "$1" ]] || return 1
-    return 0
+  _is_file "$1" || return 1
+  [[ -w $1 ]] || return 1
+  return 0
 }
 export -f _file_writeable
 complete -A file _file_writeable
 
 _file_writeable_not_empty() {
-    [[ $# -eq 0 ]] && return 127
-    _file_writeable "$1" || return 1
-    _file_not_empty "$1" || return 1
-    return 0
+  [[ $# -eq 0 ]] && return 127
+  _file_writeable "$1" || return 1
+  _file_not_empty "$1" || return 1
+  return 0
 }
 export -f _file_writeable_not_empty
 complete -A file _file_writeable_not_empty
 
 _file_readable_writeable() {
-    [[ $# -eq 0 ]] && return 127
-    _file_readable "$1" || return 1
-    _file_writeable "$1" || return 1
-    return 0
+  [[ $# -eq 0 ]] && return 127
+  _file_readable "$1" || return 1
+  _file_writeable "$1" || return 1
+  return 0
 }
 export -f _file_readable_writeable
 complete -A file _file_readable_writeable
 
 _file_readable_not_empty() {
-    [[ $# -eq 0 ]] && return 127
-    _file_readable "$1" || return 1
-    _file_not_empty "$1" || return 1
-    return 0
+  [[ $# -eq 0 ]] && return 127
+  _file_readable "$1" || return 1
+  _file_not_empty "$1" || return 1
+  return 0
 }
 export -f _file_readable_not_empty
 complete -A file _file_readable_not_empty
 
 _file_rw_not_empty() {
-    [[ $# -eq 0 ]] && return 127
-    _file_readable_writeable "$1" || return 1
-    _file_not_empty "$1" || return 1
-    return 0
+  [[ $# -eq 0 ]] && return 127
+  _file_readable_writeable "$1" || return 1
+  _file_not_empty "$1" || return 1
+  return 0
 }
 export -f _file_rw_not_empty
 complete -A file _file_rw_not_empty
 
 _strip_from_arr() {
-    if [[ $# -le 2 ]]; then
-        error "No arguments passed"
-        return 127
-    fi
+  if [[ $# -le 2 ]]; then
+    error "No arguments passed"
+    return 127
+  fi
 
-    local STRIP="$1" TARGET="$2"
-    shift 2
+  local STRIP="$1" TARGET="$2"
+  shift 2
 
-    if [[ $TARGET =~ ^\$[a-zA-Z_][a-zA-Z0-9_]+$ ]]; then
-        error "(_strip_from_arr): Second argument (TARGET) can't have a \`\$\` at the start" "Aborting"
-        return 5
-    fi
-    if ! [[ $TARGET =~ ^[a-zA-Z_][a-zA-Z0-9_]+$ ]]; then
-        error "(_strip_from_arr): Second argument ($TARGET) can't be set as variable!" "Aborting"
-        return 4
-    fi
+  if [[ $TARGET =~ ^\$[a-zA-Z_][a-zA-Z0-9_]+$ ]]; then
+    error "(_strip_from_arr): Second argument (TARGET) can't have a \`\$\` at the start" "Aborting"
+    return 5
+  fi
+  if ! [[ $TARGET =~ ^[a-zA-Z_][a-zA-Z0-9_]+$ ]]; then
+    error "(_strip_from_arr): Second argument ($TARGET) can't be set as variable!" "Aborting"
+    return 4
+  fi
 
-    local ARR=("$@")
-    eval "$TARGET=()"
-    for I in "${ARR[@]}"; do
-        [[ "$I" != "$STRIP" ]] && eval "$TARGET+=(\"$I\")"
-    done
-    eval "export $TARGET"
-    return 0
+  local ARR=("$@")
+  eval "$TARGET=()"
+  for I in "${ARR[@]}"; do
+    [[ $I != "$STRIP" ]] && eval "$TARGET+=(\"$I\")"
+  done
+  eval "export $TARGET"
+  return 0
 }
 export -f _strip_from_arr
 complete -W "" _strip_from_arr
 
 __loop_src() {
-    if [[ $# -eq 0 ]]; then
-        error "(__loop_src): No input given"
-        return 127
+  if [[ $# -eq 0 ]]; then
+    error "(__loop_src): No input given"
+    return 127
+  fi
+
+  local EC=0
+  local TARGET
+  local ALL_ARGS=("$@")
+  local RECURSIVE=0
+  for ARG in "${ALL_ARGS[@]}"; do
+    [[ $ARG == "-r" ]] && RECURSIVE=1
+  done
+
+  while [[ $# -gt 0 ]]; do
+    TARGET="$1"
+    if [[ $RECURSIVE -eq 1 ]] && [[ $TARGET == "-r" ]]; then
+      shift
+      continue
+    fi
+    if ! [[ -d $TARGET ]]; then
+      error "\"$TARGET\" is not a directory. Skipping."
+      EC=1
+      shift
+      continue
     fi
 
-    local EC=0
-    local TARGET
-    local ALL_ARGS=("$@")
-    local RECURSIVE=0
-    for ARG in "${ALL_ARGS[@]}"; do
-        [[ "$ARG" == "-r" ]] && RECURSIVE=1
+    for F in "$TARGET"/*; do
+      if [[ $RECURSIVE -eq 0 ]] && [[ -f $F ]] && ! . "$F"; then
+        error "(__loop_src): \`${TARGET}/${F}\` triggered an error. Aborting"
+        return 2
+      fi
+      if [[ $RECURSIVE -eq 1 ]] && [[ -d $F ]]; then
+        __loop_src "$F" || EC=1
+      fi
     done
-
-    while [[ $# -gt 0 ]]; do
-        TARGET="$1"
-        if [[ $RECURSIVE -eq 1 ]] && [[ "$TARGET" == "-r" ]]; then
-            shift
-            continue
-        fi
-        if ! [[ -d "$TARGET" ]]; then
-            error "\"$TARGET\" is not a directory. Skipping."
-            EC=1
-            shift
-            continue
-        fi
-
-        for F in "$TARGET"/*; do
-            if [[ $RECURSIVE -eq 0 ]] && [[ -f "$F" ]] && ! . "$F"; then
-                error "(__loop_src): \`${TARGET}/${F}\` triggered an error. Aborting"
-                return 2
-            fi
-            if [[ $RECURSIVE -eq 1 ]] && [[ -d "$F" ]]; then
-                __loop_src "$F" || EC=1
-            fi
-        done
-        shift
-    done
-    return "$EC"
+    shift
+  done
+  return "$EC"
 }
 export -f __loop_src
 complete -A directory __loop_src
 
 # Source given file IF AND ONLY IF it exists
 __cond_src() {
-    if [[ $# -eq 0 ]]; then
-        error "(__cond_src): No input given"
-        return 127
-    fi
+  if [[ $# -eq 0 ]]; then
+    error "(__cond_src): No input given"
+    return 127
+  fi
 
-    local TARGET="$1"
-    if ! [[ -f "$TARGET" ]]; then
-        error "(__cond_src): \`$TARGET\` is not a valid file nor a directory. Aborting"
-        return 127
-    fi
-    if [[ -d "$TARGET" ]] && [[ -n "$(ls -A1 "$TARGET")" ]]; then
-        __loop_src "$TARGET" || return 1
-    fi
+  local TARGET="$1"
+  if ! [[ -f $TARGET ]]; then
+    error "(__cond_src): \`$TARGET\` is not a valid file nor a directory. Aborting"
+    return 127
+  fi
+  if [[ -d $TARGET ]] && [[ -n "$(ls -A1 "$TARGET")" ]]; then
+    __loop_src "$TARGET" || return 1
+  fi
 
-    . "$TARGET" || return 1
-    return 0
+  . "$TARGET" || return 1
+  return 0
 }
 export -f __cond_src
 complete -A file -A directory __cond_src
 
 # Create `~/.local/...` directories
 _create_dotlocals() {
-    local EC=0
-    for D in bin etc include lib share state var run; do
-        if ! [[ -d "$HOME/.local/$D" ]]; then
-            command mkdir -p "$HOME/.local/$D"
-            EC=1
-        fi
-        [[ $EC -ne 0 ]] && break
-    done
-    return 0
+  local EC=0
+  for D in bin etc include lib share state var run; do
+    if ! [[ -d "$HOME/.local/$D" ]]; then
+      command mkdir -p "$HOME/.local/$D"
+      EC=1
+    fi
+    [[ $EC -ne 0 ]] && break
+  done
+  return 0
 }
 export -f _create_dotlocals
 complete -W "" _create_dotlocals
 
 __append2var() {
-    if [[ $# -ne 2 ]]; then
-        error "(__append2var): Need TWO arguments!" "Aborting"
-        return 127
-    fi
+  if [[ $# -ne 2 ]]; then
+    error "(__append2var): Need TWO arguments!" "Aborting"
+    return 127
+  fi
 
-    local VAR="$1"
-    local QRY="$2"
-    if [[ $VAR =~ ^\$.*$ ]]; then
-        error "(__append2var): Variable starts with an \`\$\`!" "Aborting"
-        return 3
-    fi
-    if eval "test -z \${${VAR}+X}"; then
-        eval "export ${VAR}=\"${QRY}\""
-    elif eval "echo \"\$$VAR\" | grep ':' > /dev/null 2>&1"; then
-        local ARR=()
-        local IFS
-        IFS=$'\n' ARR=($(eval "echo \$$VAR" | sed 's/:/\n/g'))
-        for V in "${ARR[@]}"; do
-            [[ "$QRY" == "$V" ]] && return 1 # If `$QRY`'s value is found in the array
-        done
-        eval "$VAR=\"${QRY}:\${$VAR}\"" || return 1
-    fi
-    return 0
+  local VAR="$1"
+  local QRY="$2"
+  if [[ $VAR =~ ^\$.*$ ]]; then
+    error '(__append2var): Variable starts with an `$`!' "Aborting"
+    return 3
+  fi
+  if eval "test -z \${${VAR}+X}"; then
+    eval "export ${VAR}=\"${QRY}\""
+  elif eval "echo \"\$$VAR\" | grep ':' > /dev/null 2>&1"; then
+    local ARR=()
+    local IFS
+    IFS=$'\n' ARR=($(eval "echo \$$VAR" | sed 's/:/\n/g'))
+    for V in "${ARR[@]}"; do
+      [[ $QRY == "$V" ]] && return 1 # If `$QRY`'s value is found in the array
+    done
+    eval "$VAR=\"${QRY}:\${$VAR}\"" || return 1
+  fi
+  return 0
 }
 export -f __append2var
 complete -W "" __append2var
 
 __append2path() {
-    [[ $# -eq 0 ]] && return 127
+  [[ $# -eq 0 ]] && return 127
 
-    __append2var "PATH" "$1" || return 1
-    return 0
+  __append2var "PATH" "$1" || return 1
+  return 0
 }
 export -f __append2path
 complete -A directory __append2path
@@ -226,587 +226,587 @@ complete -A directory __append2path
 # NOTE: Must keep the `function` keyword or the shell will interpret it as
 #       a standard `help` builtin call.
 function help() {
-    command help "$@" -m | man -l || return 1
-    return 0
+  command help "$@" -m | man -l || return 1
+  return 0
 }
 export -f help
 ! _cmd 'man' && unset -f help # HACK: If `man` does not exist, unset function above
 
 # A wrapper for `pushd`
 pd() {
-    pushd "$@" 2> /dev/null || return 1
-    ls -A --color=auto
-    return 0
+  pushd "$@" 2> /dev/null || return 1
+  ls -A --color=auto
+  return 0
 }
 export -f pd
 complete -A directory pd
 
 upd_spc() {
-    if ! [[ -d "$SPC_D" ]]; then
-        error "Directory \`$SPC_D\` is non-existant" "Aborting"
-        return 127
-    fi
-    if ! _cmd 'git'; then
-        error "\`git\` is not available!" "Aborting"
-        return 127
-    fi
+  if ! [[ -d $SPC_D ]]; then
+    error "Directory \`$SPC_D\` is non-existant" "Aborting"
+    return 127
+  fi
+  if ! _cmd 'git'; then
+    error '`git` is not available!' "Aborting"
+    return 127
+  fi
 
-    if ! pd "$SPC_D" &> /dev/null; then
-        error "Could not enter \`$SPC_D\`!" "Have you checked your permissions?"
-        return 127
-    fi
+  if ! pd "$SPC_D" &> /dev/null; then
+    error "Could not enter \`$SPC_D\`!" "Have you checked your permissions?"
+    return 127
+  fi
 
-    local EC=0
-    git pull --rebase || EC=1
-    ppd &> /dev/null || EC=2
-    return "$EC"
+  local EC=0
+  git pull --rebase || EC=1
+  ppd &> /dev/null || EC=2
+  return "$EC"
 }
 export -f upd_spc
 complete -W "" upd_spc
 
 _yn() {
-    local PROMPT=()
-    if [[ $# -eq 0 ]]; then
-        PROMPT=("Continue?")
-    else
-        PROMPT=("$@")
+  local PROMPT=()
+  if [[ $# -eq 0 ]]; then
+    PROMPT=("Continue?")
+  else
+    PROMPT=("$@")
+  fi
+
+  local LIN
+  local TRIES=3
+  local LIMIT=${#PROMPT[@]}
+  LIMIT=$((LIMIT - 1))
+  while [[ $TRIES -gt 0 ]]; do
+    TRIES=$((TRIES - 1))
+    for I in $(seq 0 $LIMIT); do
+      LIN="${PROMPT[I]}"
+      if [[ $I -eq $LIMIT ]]; then
+        printf "%s[Y/N]: " "$LIN"
+      else
+        printf "%s\n" "$LIN"
+      fi
+    done
+    if [[ $TRIES -le 0 ]]; then
+      error "You exceeded the maximum amount of tries."
+      return 1
     fi
 
-    local LIN
-    local TRIES=3
-    local LIMIT=${#PROMPT[@]}
-        LIMIT=$((LIMIT - 1))
-        while [[ $TRIES -gt 0 ]]; do
-            TRIES=$((TRIES - 1))
-            for I in $(seq 0 $LIMIT); do
-                LIN="${PROMPT[I]}"
-                if [[ $I -eq $LIMIT ]]; then
-                    printf "%s[Y/N]: " "$LIN"
-                else
-                    printf "%s\n" "$LIN"
-                fi
-            done
-            if [[ $TRIES -le 0 ]]; then
-                error "You exceeded the maximum amount of tries."
-                return 1
-            fi
+    local ANS
+    read -rp "" ANS
 
-            local ANS
-            read -rp "" ANS
-
-            case "$ANS" in
-                [Yy] | [Yy][Ee][Ss]) return 0 ;;
-                [Nn] | [Nn][Oo]) return 1 ;;
-                *) continue ;;
-            esac
-        done
+    case "$ANS" in
+      [Yy] | [Yy][Ee][Ss]) return 0 ;;
+      [Nn] | [Nn][Oo]) return 1 ;;
+      *) continue ;;
+    esac
+  done
 }
 export -f _yn
 complete -W "" _yn
 
 up() {
-    if [[ "$1" =~ ^(0|-[1-9][0-9]*)$ ]]; then
-        error "Refusing to ascend \`$(tput bold)$(tput setaf 1)${N}$(tput sgr0)\` directories"
-        return 127
+  if [[ $1 =~ ^(0|-[1-9][0-9]*)$ ]]; then
+    error "Refusing to ascend \`$(tput bold)$(tput setaf 1)${N}$(tput sgr0)\` directories"
+    return 127
+  fi
+
+  local N=1
+  local MAX_LOOP=100
+  local DIR_ACCESS=0
+  local ERR_UP=0
+
+  if [[ $# -eq 0 ]]; then
+    N=1
+  elif [[ $1 =~ ^[1-9][0-9]*$ ]]; then
+    N="$1"
+  elif [[ -d ../"$1" ]]; then
+    N="$1"
+    DIR_ACCESS=1
+  else
+    error "Argument is valid (\`${N}\`)"
+    return 127
+  fi
+
+  if [[ $DIR_ACCESS -eq 1 ]]; then
+    if ! cd ../"$1"; then
+      error "Failed to reach out"
+      return 1
+    fi
+    return 0
+  fi
+
+  while [[ $N -gt 0 ]] && [[ $MAX_LOOP -gt 0 ]]; do
+    if [[ "$(pwd)" == / ]]; then
+      error "Root reached, stopping"
+      break
+    fi
+    if ! cd ..; then
+      ERR_UP=1
+      break
     fi
 
-    local N=1
-    local MAX_LOOP=100
-    local DIR_ACCESS=0
-    local ERR_UP=0
+    N=$((N - 1))
+    MAX_LOOP=$((MAX_LOOP - 1))
+  done
 
-    if [[ $# -eq 0 ]]; then
-        N=1
-    elif [[ "$1" =~ ^[1-9][0-9]*$ ]]; then
-        N="$1"
-    elif [[ -d ../"$1" ]]; then
-        N="$1"
-        DIR_ACCESS=1
-    else
-        error "Argument is valid (\`${N}\`)"
-        return 127
-    fi
-
-    if [[ $DIR_ACCESS -eq 1 ]]; then
-        if ! cd ../"$1"; then
-            error "Failed to reach out"
-            return 1
-        fi
-        return 0
-    fi
-
-    while [[ $N -gt 0 ]] && [[ $MAX_LOOP -gt 0 ]]; do
-        if [[ "$(pwd)" == / ]]; then
-            error "Root reached, stopping"
-            break
-        fi
-        if ! cd ..; then
-            ERR_UP=1
-            break
-        fi
-
-        N=$((N - 1))
-        MAX_LOOP=$((MAX_LOOP - 1))
-    done
-
-    if [[ $MAX_LOOP -le 0 ]]; then
-        error "Infinite loop caught, aborting"
-        return 2
-    fi
-    if [[ $ERR_UP -eq 1 ]]; then
-        error "Unable to go one directory up! Aborting"
-        return 3
-    fi
-    if [[ $N -eq 0 ]]; then
-        ls --color=auto -A
-        return 0
-    fi
-    return 1
+  if [[ $MAX_LOOP -le 0 ]]; then
+    error "Infinite loop caught, aborting"
+    return 2
+  fi
+  if [[ $ERR_UP -eq 1 ]]; then
+    error "Unable to go one directory up! Aborting"
+    return 3
+  fi
+  if [[ $N -eq 0 ]]; then
+    ls --color=auto -A
+    return 0
+  fi
+  return 1
 }
 export -f up
 
 xedit() {
-    if [[ $# -eq 0 ]]; then
-        error "No targets given"
-        return 127
-    fi
+  if [[ $# -eq 0 ]]; then
+    error "No targets given"
+    return 127
+  fi
 
-    local TARGET="$1"
-    if ! which "$TARGET" &> /dev/null; then
-        error "\`$TARGET\` not in \`\$PATH\`"
-        return 127
-    fi
+  local TARGET="$1"
+  if ! which "$TARGET" &> /dev/null; then
+    error "\`$TARGET\` not in \`\$PATH\`"
+    return 127
+  fi
 
-    local FPATH
-    FPATH="$(which "$TARGET" 2> /dev/null)"
-    if command file "$FPATH" 2> /dev/null | grep -qE '(symbolic)?\slink'; then
-        error "File \`$FPATH\` is a symlink" "This program doesn't edit symlinks for security"
-        return 2
-    fi
-    if ! command file "$FPATH" 2> /dev/null | grep -qi text; then
-        error "File \`$FPATH\` looks like a binary file" "This program doesn't edit binaries"
-        return 1
-    fi
+  local FPATH
+  FPATH="$(which "$TARGET" 2> /dev/null)"
+  if command file "$FPATH" 2> /dev/null | grep -qE '(symbolic)?\slink'; then
+    error "File \`$FPATH\` is a symlink" "This program doesn't edit symlinks for security"
+    return 2
+  fi
+  if ! command file "$FPATH" 2> /dev/null | grep -qi text; then
+    error "File \`$FPATH\` looks like a binary file" "This program doesn't edit binaries"
+    return 1
+  fi
 
-    if [[ "$EDITOR" == "nvim" ]] || [[ "$EDITOR" == "vim" ]]; then
-        "$EDITOR" "$FPATH" +"cd \"$(dirname "$FPATH")\""
-        return $?
-    fi
-
-    "$EDITOR" "$FPATH"
+  if [[ $EDITOR == "nvim" ]] || [[ $EDITOR == "vim" ]]; then
+    "$EDITOR" "$FPATH" +"cd \"$(dirname "$FPATH")\""
     return $?
+  fi
+
+  "$EDITOR" "$FPATH"
+  return $?
 }
 export -f xedit
 complete -c xedit
 
 dot_clangd() {
-    local DOT_CLANGD=""
-    local CLANGD_PFX="$HOME/.config/clangd"
-    if ! [[ -f "$CLANGD_PFX/config.yml" ]] && ! [[ -f "$CLANGD_PFX/config.yaml" ]]; then
-        return 1
-    fi
+  local DOT_CLANGD=""
+  local CLANGD_PFX="$HOME/.config/clangd"
+  if ! [[ -f "$CLANGD_PFX/config.yml" ]] && ! [[ -f "$CLANGD_PFX/config.yaml" ]]; then
+    return 1
+  fi
 
-    if [[ -f "$CLANGD_PFX/config.yml" ]]; then
-        DOT_CLANGD="$CLANGD_PFX/config.yml"
-    elif [[ -f "$CLANGD_PFX/config.yaml" ]]; then
-        DOT_CLANGD="$CLANGD_PFX/config.yaml"
-    fi
+  if [[ -f "$CLANGD_PFX/config.yml" ]]; then
+    DOT_CLANGD="$CLANGD_PFX/config.yml"
+  elif [[ -f "$CLANGD_PFX/config.yaml" ]]; then
+    DOT_CLANGD="$CLANGD_PFX/config.yaml"
+  fi
 
-    cp "$DOT_CLANGD" "$(pwd)/.clangd" || return 1
-    return 0
+  cp "$DOT_CLANGD" "$(pwd)/.clangd" || return 1
+  return 0
 }
 export -f dot_clangd
 complete -W "" dot_clangd
 
 edenv() {
-    if [[ $# -eq 0 ]]; then
-        error "No targets given"
-        return 127
-    fi
-    if [[ -z ${ENVD+X} ]]; then
-        error "\`\$ENVD\` hasn't been defined!" "Aborting"
-        return 127
-    fi
-    if ! [[ -d "$ENVD" ]]; then
-        error "\`$ENVD\` is not a directory!" "Aborting"
-        return 127
-    fi
+  if [[ $# -eq 0 ]]; then
+    error "No targets given"
+    return 127
+  fi
+  if [[ -z ${ENVD+X} ]]; then
+    error "\`\$ENVD\` hasn't been defined!" "Aborting"
+    return 127
+  fi
+  if ! [[ -d $ENVD ]]; then
+    error "\`$ENVD\` is not a directory!" "Aborting"
+    return 127
+  fi
 
-    local TARGET="$1"
-    local FPATH
-    local EC=1
-    for F in "$ENVD"/*.bash; do
-        FPATH="$(basename "$F" | rev | cut -d '.' -f2- | rev)"
-        if [[ "$FPATH" == "$TARGET" ]] || [[ "${FPATH}.bash" == "$TARGET" ]]; then
-            "$EDITOR" +"cd \"$ENVD\"" "$F" && EC=0
-        fi
-    done
-    if [[ $EC -eq 0 ]]; then
-        return 0
+  local TARGET="$1"
+  local FPATH
+  local EC=1
+  for F in "$ENVD"/*.bash; do
+    FPATH="$(basename "$F" | rev | cut -d '.' -f2- | rev)"
+    if [[ $FPATH == "$TARGET" ]] || [[ "${FPATH}.bash" == "$TARGET" ]]; then
+      "$EDITOR" +"cd \"$ENVD\"" "$F" && EC=0
     fi
+  done
+  if [[ $EC -eq 0 ]]; then
+    return 0
+  fi
 
-    if [[ $TARGET =~ ^[a-zA-Z0-9_\-]+\.bash$ ]]; then
-        "$EDITOR" +"cd \"$ENVD\"" "${ENVD}/$TARGET" && EC=0
-    elif [[ $TARGET =~ ^[a-zA-Z0-9_\-]+$ ]]; then
-        "$EDITOR" +"cd \"$ENVD\"" "${ENVD}/${TARGET}.bash" && EC=0
-    fi
-    return "$EC"
+  if [[ $TARGET =~ ^[a-zA-Z0-9_\-]+\.bash$ ]]; then
+    "$EDITOR" +"cd \"$ENVD\"" "${ENVD}/$TARGET" && EC=0
+  elif [[ $TARGET =~ ^[a-zA-Z0-9_\-]+$ ]]; then
+    "$EDITOR" +"cd \"$ENVD\"" "${ENVD}/${TARGET}.bash" && EC=0
+  fi
+  return "$EC"
 }
 export -f edenv
 
 gobld() {
-    # If `$BUILDD` hasn't been set
-    [[ -z ${BUILDD+X} ]] && return 127
-    if [[ $# -eq 0 ]]; then
-        pd "$BUILDD" || return 1
-        return 0
-    fi
-
-    local TARGET="$BUILDD"
-    local DIR FOR_SUCCESS
-    while [[ $# -gt 0 ]] && [[ -d "$TARGET" ]]; do
-        FOR_SUCCESS=0
-
-        for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
-            DIR="$(basename "$D")"
-
-            if [[ "$1" == "$DIR" ]]; then
-                FOR_SUCCESS=1
-                TARGET="${TARGET}/${DIR}"
-                shift
-                break
-            fi
-        done
-
-        [[ $FOR_SUCCESS -eq 0 ]] && return 1 # Failsafe
-    done
-    pd "$TARGET" || return 1
+  # If `$BUILDD` hasn't been set
+  [[ -z ${BUILDD+X} ]] && return 127
+  if [[ $# -eq 0 ]]; then
+    pd "$BUILDD" || return 1
     return 0
+  fi
+
+  local TARGET="$BUILDD"
+  local DIR FOR_SUCCESS
+  while [[ $# -gt 0 ]] && [[ -d $TARGET ]]; do
+    FOR_SUCCESS=0
+
+    for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
+      DIR="$(basename "$D")"
+
+      if [[ $1 == "$DIR" ]]; then
+        FOR_SUCCESS=1
+        TARGET="${TARGET}/${DIR}"
+        shift
+        break
+      fi
+    done
+
+    [[ $FOR_SUCCESS -eq 0 ]] && return 1 # Failsafe
+  done
+  pd "$TARGET" || return 1
+  return 0
 }
 export -f gobld
 
 goproj() {
-    local TARGET="$HOME/Projects"
-    ! [[ -d "$TARGET" ]] && return 127
-    if [[ $# -eq 0 ]]; then
-        pd "$TARGET" || return 1
-        return 0
-    fi
-
-    while [[ $# -gt 0 ]] && [[ -d "$TARGET" ]]; do
-        local FOR_SUCCESS=0
-        for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
-            local DIR
-            DIR="$(basename "$D")"
-            if [[ "$1" == "$DIR" ]]; then
-                FOR_SUCCESS=1
-                TARGET="${TARGET}/${DIR}"
-                shift
-                break
-            fi
-        done
-
-        [[ $FOR_SUCCESS -eq 0 ]] && return 1
-    done
-    if ! pd "$TARGET"; then
-        error "Error while pushd to \`${TARGET}\`"
-        return 1
-    fi
+  local TARGET="$HOME/Projects"
+  ! [[ -d $TARGET ]] && return 127
+  if [[ $# -eq 0 ]]; then
+    pd "$TARGET" || return 1
     return 0
+  fi
+
+  while [[ $# -gt 0 ]] && [[ -d $TARGET ]]; do
+    local FOR_SUCCESS=0
+    for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
+      local DIR
+      DIR="$(basename "$D")"
+      if [[ $1 == "$DIR" ]]; then
+        FOR_SUCCESS=1
+        TARGET="${TARGET}/${DIR}"
+        shift
+        break
+      fi
+    done
+
+    [[ $FOR_SUCCESS -eq 0 ]] && return 1
+  done
+  if ! pd "$TARGET"; then
+    error "Error while pushd to \`${TARGET}\`"
+    return 1
+  fi
+  return 0
 }
 export -f goproj
 
 gocfg() {
-    local TARGET="$HOME/.config"
-    ! [[ -d "$TARGET" ]] && return 127
+  local TARGET="$HOME/.config"
+  ! [[ -d $TARGET ]] && return 127
 
-    if [[ $# -eq 0 ]]; then
-        pd "$TARGET" || return 1
-        return 0
-    fi
-
-    local DIR
-    for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
-        DIR="$(basename "$D")"
-        if [[ "$1" == "$DIR" ]]; then
-            pd "${TARGET}/${DIR}" || return 1
-            return 0
-        fi
-    done
+  if [[ $# -eq 0 ]]; then
+    pd "$TARGET" || return 1
     return 0
+  fi
+
+  local DIR
+  for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
+    DIR="$(basename "$D")"
+    if [[ $1 == "$DIR" ]]; then
+      pd "${TARGET}/${DIR}" || return 1
+      return 0
+    fi
+  done
+  return 0
 }
 export -f gocfg
 
 gopic() {
-    local TARGET="$HOME/Pictures"
-    ! [[ -d "$TARGET" ]] && return 127
+  local TARGET="$HOME/Pictures"
+  ! [[ -d $TARGET ]] && return 127
 
-    if [[ $# -eq 0 ]]; then
-        pd "$TARGET" || return 1
-        return 0
-    fi
-
-    local DIR
-    for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
-        DIR="$(basename "$D")"
-        if [[ "$1" == "$DIR" ]]; then
-            pd "${TARGET}/${DIR}" || return 1
-            return 0
-        fi
-    done
+  if [[ $# -eq 0 ]]; then
+    pd "$TARGET" || return 1
     return 0
+  fi
+
+  local DIR
+  for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
+    DIR="$(basename "$D")"
+    if [[ $1 == "$DIR" ]]; then
+      pd "${TARGET}/${DIR}" || return 1
+      return 0
+    fi
+  done
+  return 0
 }
 export -f gopic
 
 godocs() {
-    local TARGET="$HOME/Documents"
-    ! [[ -d "$TARGET" ]] && return 127
+  local TARGET="$HOME/Documents"
+  ! [[ -d $TARGET ]] && return 127
 
-    if [[ $# -eq 0 ]]; then
-        pd "$TARGET" || return 1
-        return 0
+  if [[ $# -eq 0 ]]; then
+    pd "$TARGET" || return 1
+    return 0
+  fi
+
+  local DIR
+  for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
+    DIR="$(basename "$D")"
+    if [[ $1 == "$DIR" ]]; then
+      pd "${TARGET}/${DIR}" || return 1
+      return 0
     fi
-
-    local DIR
-    for D in $(find "$TARGET" -maxdepth 1 -type d | tail -n +2); do
-        DIR="$(basename "$D")"
-        if [[ "$1" == "$DIR" ]]; then
-            pd "${TARGET}/${DIR}" || return 1
-            return 0
-        fi
-    done
-    return 1
+  done
+  return 1
 }
 export -f godocs
 
 __get_last_cmd() {
-    printf "%s" "$?"
-    return 0
+  printf "%s" "$?"
+  return 0
 }
 export -f __get_last_cmd
 complete -W "" __get_last_cmd
 
 __simple_alias() {
-    [[ $# -lt 2 ]] && return 127
+  [[ $# -lt 2 ]] && return 127
 
-    local ALIAS ALIAS_CMD
-    while [[ $# -ge 2 ]]; do
-        ALIAS="$1"
-        ALIAS_CMD="$2"
+  local ALIAS ALIAS_CMD
+  while [[ $# -ge 2 ]]; do
+    ALIAS="$1"
+    ALIAS_CMD="$2"
 
-        eval "alias ${ALIAS}='${ALIAS_CMD}'" || return 1
-        shift 2
-    done
-    return 0
+    eval "alias ${ALIAS}='${ALIAS_CMD}'" || return 1
+    shift 2
+  done
+  return 0
 }
 export -f __simple_alias
 complete -W "" __simple_alias
 
 __cmd_alias() {
-    [[ $# -lt 3 ]] && return 127
+  [[ $# -lt 3 ]] && return 127
 
-    local ALIAS ALIAS_CMD CMD
-    while [[ $# -ge 3 ]]; do
-        CMD="$1"
-        ALIAS="$2"
-        ALIAS_CMD="$3"
+  local ALIAS ALIAS_CMD CMD
+  while [[ $# -ge 3 ]]; do
+    CMD="$1"
+    ALIAS="$2"
+    ALIAS_CMD="$3"
 
-        if _cmd "$CMD"; then
-            __simple_alias "$ALIAS" "$ALIAS_CMD" || return 1
-        fi
-        shift 3
-    done
-    return 0
+    if _cmd "$CMD"; then
+      __simple_alias "$ALIAS" "$ALIAS_CMD" || return 1
+    fi
+    shift 3
+  done
+  return 0
 }
 export -f __cmd_alias
 complete -W "" __cmd_alias
 
 __alias_no_complete() {
-    [[ $# -lt 2 ]] && return 1
+  [[ $# -lt 2 ]] && return 1
 
-    local ALIAS ALIAS_CMD
-    while [[ $# -ge 2 ]]; do
-        ALIAS="$1"
-        ALIAS_CMD="$2"
+  local ALIAS ALIAS_CMD
+  while [[ $# -ge 2 ]]; do
+    ALIAS="$1"
+    ALIAS_CMD="$2"
 
-        eval "alias $ALIAS='$ALIAS_CMD' && complete -W '' $ALIAS" || return 1
-        shift 2
-    done
-    return 0
+    eval "alias $ALIAS='$ALIAS_CMD' && complete -W '' $ALIAS" || return 1
+    shift 2
+  done
+  return 0
 }
 export -f __alias_no_complete
 complete -W "" __alias_no_complete
 
 __cmd_alias_no_complete() {
-    [[ $# -lt 3 ]] && return 127
+  [[ $# -lt 3 ]] && return 127
 
-    local ALIAS ALIAS_CMD CMD
-    while [[ $# -ge 3 ]]; do
-        CMD="$1"
-        ALIAS="$2"
-        ALIAS_CMD="$3"
+  local ALIAS ALIAS_CMD CMD
+  while [[ $# -ge 3 ]]; do
+    CMD="$1"
+    ALIAS="$2"
+    ALIAS_CMD="$3"
 
-        if _cmd "$CMD"; then
-            __alias_no_complete "$ALIAS" "$ALIAS_CMD" || return 1
-        fi
-        shift 3
-    done
-    return 0
+    if _cmd "$CMD"; then
+      __alias_no_complete "$ALIAS" "$ALIAS_CMD" || return 1
+    fi
+    shift 3
+  done
+  return 0
 }
 export -f __alias_no_complete
 complete -W "" __alias_no_complete
 
 __alias_complete_alias() {
-    if [[ $# -lt 2 ]] || ! _cmd _complete_alias; then
-        return 127
-    fi
+  if [[ $# -lt 2 ]] || ! _cmd _complete_alias; then
+    return 127
+  fi
 
-    local ALIAS ALIAS_CMD
-    while [[ $# -ge 2 ]]; do
-        ALIAS="$1"
-        ALIAS_CMD="$2"
-        eval "alias $ALIAS='$ALIAS_CMD'" || return 1
-        complete -F _complete_alias "$ALIAS"
-        shift 2
-    done
-    return 0
+  local ALIAS ALIAS_CMD
+  while [[ $# -ge 2 ]]; do
+    ALIAS="$1"
+    ALIAS_CMD="$2"
+    eval "alias $ALIAS='$ALIAS_CMD'" || return 1
+    complete -F _complete_alias "$ALIAS"
+    shift 2
+  done
+  return 0
 }
 export -f __alias_complete_alias
 complete -W "" __alias_complete_alias
 
 __cmd_alias_complete_alias() {
-    [[ $# -lt 3 ]] && return 127
+  [[ $# -lt 3 ]] && return 127
 
-    while [[ $# -ge 3 ]]; do
-        local CMD="$1"
-        local ALIAS="$2"
-        local ALIAS_CMD="$3"
+  while [[ $# -ge 3 ]]; do
+    local CMD="$1"
+    local ALIAS="$2"
+    local ALIAS_CMD="$3"
 
-        if _cmd "$CMD"; then
-            __alias_complete_alias "$ALIAS" "$ALIAS_CMD" || return 1
-        fi
-        shift 3
-    done
-    return 0
+    if _cmd "$CMD"; then
+      __alias_complete_alias "$ALIAS" "$ALIAS_CMD" || return 1
+    fi
+    shift 3
+  done
+  return 0
 }
 export -f __cmd_alias_complete_alias
 complete -W "" __cmd_alias_complete_alias
 
 __pip_alias() {
-    if ! _cmd 'python' && ! _cmd 'python3'; then
-        error "No \`python\` nor \`python3\` in PATH"
-        return 127
-    fi
+  if ! _cmd 'python' && ! _cmd 'python3'; then
+    error 'No `python` nor `python3` in PATH'
+    return 127
+  fi
 
-    local PY_EXE=''
-    if _cmd 'python3'; then
-        PY_EXE='python3'
-    else
-        PY_EXE='python'
-    fi
+  local PY_EXE=''
+  if _cmd 'python3'; then
+    PY_EXE='python3'
+  else
+    PY_EXE='python'
+  fi
 
-    local EC=1
-    if "$PY_EXE" -m pip -h &> /dev/null; then
-        __alias_complete_alias \
-            pip "$PY_EXE -m pip" \
-            pip3 'pip' \
-            || return 1
+  local EC=1
+  if "$PY_EXE" -m pip -h &> /dev/null; then
+    __alias_complete_alias \
+      pip "$PY_EXE -m pip" \
+      pip3 'pip' ||
+      return 1
 
-    fi
-    return 0
+  fi
+  return 0
 }
 export -f __pip_alias
 complete -W "" __pip_alias
 
 __prompt_ec() {
-    local EC=0
-    if [[ $# -gt 0 ]] && [[ "$1" =~ ^-?[0-9]+$ ]]; then
-        EC="$1"
-    fi
-    case "$EC" in
-        0) : ;;
-        *) printf "%s " "$EC" ;;
-    esac
-    return 0
+  local EC=0
+  if [[ $# -gt 0 ]] && [[ $1 =~ ^-?[0-9]+$ ]]; then
+    EC="$1"
+  fi
+  case "$EC" in
+    0) : ;;
+    *) printf "%s " "$EC" ;;
+  esac
+  return 0
 }
 export -f __prompt_ec
 complete -W "" __prompt_ec
 
 select_cc() {
-    local HELP=0
-    local EC=0
-    local COMP=""
-    if [[ $# -eq 0 ]]; then
-        HELP=1
-        EC=1
-    fi
-    if [[ "$1" =~ ^(-h|-?-help)$ ]]; then
-        HELP=1
+  local HELP=0
+  local EC=0
+  local COMP=""
+  if [[ $# -eq 0 ]]; then
+    HELP=1
+    EC=1
+  fi
+  if [[ $1 =~ ^(-h|-?-help)$ ]]; then
+    HELP=1
+  else
+    COMP="$1"
+  fi
+  shift
+
+  if [[ $# -gt 0 ]] && [[ $HELP -ne 1 ]]; then
+    while getopts ":h" OPTION; do
+      case "$OPTION" in
+        h)
+          HELP=1
+          EC=0
+          ;;
+        *)
+          HELP=1
+          EC=1
+          ;;
+      esac
+    done
+  fi
+  if [[ $HELP -eq 1 ]]; then
+    local TXT=(
+      "select_cc"
+      "  usage:    select_cc [-h]"
+      "            select_cc gcc|g++|gnu|default       # CC=gcc,   CXX=g++"
+      "            select_cc clang[++]|llvm            # CC=clang, CXX=clang++"
+      "            select_cc cc|c++                    # CC=gcc,   CXX=g++"
+      ""
+    )
+
+    if [[ $EC -eq 0 ]]; then
+      printf "%s\n" "${TXT[@]}"
     else
-        COMP="$1"
+      error "${TXT[@]}"
     fi
-    shift
-
-    if [[ $# -gt 0 ]] && [[ $HELP -ne 1 ]]; then
-        while getopts ":h" OPTION; do
-            case "$OPTION" in
-                h)
-                    HELP=1
-                    EC=0
-                    ;;
-                *)
-                    HELP=1
-                    EC=1
-                    ;;
-            esac
-        done
-    fi
-    if [[ $HELP -eq 1 ]]; then
-        local TXT=(
-            "select_cc"
-            "  usage:    select_cc [-h]"
-            "            select_cc gcc|g++|gnu|default       # CC=gcc,   CXX=g++"
-            "            select_cc clang[++]|llvm            # CC=clang, CXX=clang++"
-            "            select_cc cc|c++                    # CC=gcc,   CXX=g++"
-            ""
-        )
-
-        if [[ $EC -eq 0 ]]; then
-            printf "%s\n" "${TXT[@]}"
+  else
+    case "$COMP" in
+      [Gg][Cc][Cc] | [Gg]"++" | [Gg][Nn][Uu])
+        if _cmd 'gcc' 'g++'; then
+          export CC='gcc' CXX='g++'
         else
-            error "${TXT[@]}"
+          error '`gcc` and/or `g++` are not available in PATH. Aborting'
+          EC=1
         fi
-    else
-        case "$COMP" in
-            [Gg][Cc][Cc] | [Gg]"++" | [Gg][Nn][Uu])
-                if _cmd 'gcc' 'g++'; then
-                    export CC='gcc' CXX='g++'
-                else
-                    error "\`gcc\` and/or \`g++\` are not available in PATH. Aborting"
-                    EC=1
-                fi
-                ;;
-            [Cc][Ll][Aa][Nn][Gg] | [Ll][Ll][Vv][Mm] | [Cc][Ll][Aa][Nn][Gg]"++")
-                if _cmd 'clang' 'clang++'; then
-                    export CC='clang' CXX='clang++'
-                else
-                    error "\`clang\` and/or \`clang++\` are not available in PATH. Aborting"
-                    EC=1
-                fi
-                ;;
-            [Cc][Cc] | [Cc]"++")
-                if _cmd 'cc' 'c++'; then
-                    export CC='cc' CXX='c++'
-                else
-                    error "\`cc\` and/or \`c++\` are not available in PATH. Aborting"
-                    EC=1
-                fi
-                ;;
-            *) EC=1 ;;
-        esac
-    fi
+        ;;
+      [Cc][Ll][Aa][Nn][Gg] | [Ll][Ll][Vv][Mm] | [Cc][Ll][Aa][Nn][Gg]"++")
+        if _cmd 'clang' 'clang++'; then
+          export CC='clang' CXX='clang++'
+        else
+          error '`clang` and/or `clang++` are not available in PATH. Aborting'
+          EC=1
+        fi
+        ;;
+      [Cc][Cc] | [Cc]"++")
+        if _cmd 'cc' 'c++'; then
+          export CC='cc' CXX='c++'
+        else
+          error '`cc` and/or `c++` are not available in PATH. Aborting'
+          EC=1
+        fi
+        ;;
+      *) EC=1 ;;
+    esac
+  fi
 
-    return "$EC"
+  return "$EC"
 }
 export -f select_cc
 
@@ -814,109 +814,121 @@ export -f select_cc
 #
 # I forgot where I got this from.
 cl() {
-    if [[ $# -eq 0 ]] && [[ "$(pwd)" == "$HOME" ]]; then
-        return 0
-    fi
-
-    local DIR="$1"
-    DIR="${dir:=$HOME}"
-
-    if ! [[ -d "$DIR" ]]; then
-        error "bash: cl: $DIR: Directory not found"
-        return 1
-    fi
-
-    cd "$DIR" &> /dev/null || return 1
-    ls -A --color=auto
+  if [[ $# -eq 0 ]] && [[ "$(pwd)" == "$HOME" ]]; then
     return 0
+  fi
+
+  local DIR="$1"
+  DIR="${dir:=$HOME}"
+
+  if ! [[ -d $DIR ]]; then
+    error "bash: cl: $DIR: Directory not found"
+    return 1
+  fi
+
+  cd "$DIR" &> /dev/null || return 1
+  ls -A --color=auto
+  return 0
 }
 export -f cl
 complete -A directory cl
 
 if which 'emacs' &> /dev/null; then
-    function emacs() {
-        command emacs "$@" &> /dev/null &
-        return 0
-    }
-export -f emacs
+  function emacs() {
+    command emacs "$@" &> /dev/null &
+    return 0
+  }
+  export -f emacs
 fi
 
 if which 'steam' &> /dev/null; then
-    function steam() {
-        if ! which 'steam' &> /dev/null; then
-            error "\`steam\` not found in PATH"
-            return 1
-        fi
+  function steam() {
+    if ! which 'steam' &> /dev/null; then
+      error '`steam` not found in PATH'
+      return 1
+    fi
 
-        if _cmd 'prime-run'; then
-            prime-run command steam "$@" &> /dev/null &
-        else
-            command steam "$@" &> /dev/null &
-        fi
-        return 0
-    }
-export -f steam
+    if _cmd 'prime-run'; then
+      prime-run command steam "$@" &> /dev/null &
+    else
+      command steam "$@" &> /dev/null &
+    fi
+    return 0
+  }
+  export -f steam
 fi
 
 if which 'obs' &> /dev/null; then
-    function obs() {
-        if _cmd 'prime-run'; then
-            prime-run command obs "$@" &> /dev/null &
-        else
-            command obs "$@" &> /dev/null &
-        fi
-        return 0
-    }
-export -f obs
+  function obs() {
+    if _cmd 'prime-run'; then
+      prime-run command obs "$@" &> /dev/null &
+    else
+      command obs "$@" &> /dev/null &
+    fi
+    return 0
+  }
+  export -f obs
 fi
 
 if which 'kgpg' &> /dev/null; then
-    function kgpg() { command kgpg "$@" &> /dev/null & }
-    export -f kgpg
+  function kgpg() { command kgpg "$@" &> /dev/null & }
+  export -f kgpg
 fi
 
 mkcd() {
-    if [[ $# -eq 0 ]]; then
-        error "No directory set"
-        return 1
-    fi
-    if [[ $# -gt 1 ]]; then
-        error "Multiple targets are not allowed"
-        return 1
-    fi
+  if [[ $# -eq 0 ]]; then
+    error "No directory set"
+    return 1
+  fi
+  if [[ $# -gt 1 ]]; then
+    error "Multiple targets are not allowed"
+    return 1
+  fi
 
-    local TARGET="$1"
-    mkdir -p "$TARGET" || return 1
-    cd "$TARGET" || return 1
-    ls -A || return 1
-    return 0
+  local TARGET="$1"
+  mkdir -p "$TARGET" || return 1
+  cd "$TARGET" || return 1
+  ls -A || return 1
+  return 0
 }
 export -f mkcd
 complete -A directory mkcd
 
 mkpd() {
-    if [[ $# -eq 0 ]]; then
-        error "No directory set"
-        return 1
-    fi
-    if [[ $# -gt 1 ]]; then
-        error "Multiple targets are not allowed"
-        return 1
-    fi
+  if [[ $# -eq 0 ]]; then
+    error "No directory set"
+    return 1
+  fi
+  if [[ $# -gt 1 ]]; then
+    error "Multiple targets are not allowed"
+    return 1
+  fi
 
-    local TARGET="$1"
+  local TARGET="$1"
 
-    mkdir -p "$TARGET" || return 1
-    pd "$TARGET" || return 1
-    return 0
+  mkdir -p "$TARGET" || return 1
+  pd "$TARGET" || return 1
+  return 0
 }
 export -f mkpd
 complete -A directory mkpd
 
-if _cmd 'register-python-argcomplete'; then
-    _cmd 'filter_histfile' && eval "$(register-python-argcomplete filter_histfile)"
-fi
+format_env() {
+    if ! _cmd 'shtab'; then
+        error '`shtab` is not installed'
+        return 127
+  fi
 
-! [[ -d "$SPC_D" ]]  && unset -f upd_spc
+    for F in ~/.bash* ~/.env.d/*.bash; do
+        [[ $F != *".bash_history"   ]] && shfmt -ln bash -ci -kp -sr -i 2 -l -s -d -w "$F"
+  done
 
-# vim: set ft=bash ts=4 sts=4 sw=4 et ai si sta:
+    return 0
+}
+
+_cmd 'register-python-argcomplete' 'filter_histfile' &&
+     eval "$(register-python-argcomplete filter_histfile)"
+
+! [[ -d $SPC_D   ]]  && unset -f upd_spc
+
+# vim: set ft=bash ts=2 sts=2 sw=2 et ai si sta ci pi:

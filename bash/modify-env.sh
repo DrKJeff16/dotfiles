@@ -45,6 +45,9 @@ _import_files() {
             cp -vi "$F" ./bash/"$(basename "$F" | cut -d '.' -f2-)" || true
         fi
     done
+
+    rm -rf ./bash/env.d
+    cp -rv "$HOME/.env.d" ./bash/env.d
     return 0
 }
 
@@ -62,6 +65,9 @@ _export_files() {
             cp -vi ./bash/"$F" "$HOME/.${F}" || true
         fi
     done
+
+    rm -rf "$HOME/.env.d"
+    cp -rv ./bash/env.d "$HOME/.env.d"
     return 0
 }
 

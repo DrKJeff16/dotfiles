@@ -1,4 +1,4 @@
-if [[ "$UID" == 0 ]] || ! _cmd 'hyprland'; then
+if [[ $UID == 0   ]] || ! _cmd 'hyprland'; then
     return
 fi
 

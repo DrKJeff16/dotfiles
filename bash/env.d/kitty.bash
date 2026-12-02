@@ -1,4 +1,4 @@
-if [[ "$UID" == 0 ]] || ! [[ -d "$HOME/.config/kitty" ]]; then
+if [[ $UID == 0   ]] || ! [[ -d "$HOME/.config/kitty" ]]; then
     return
 fi
 

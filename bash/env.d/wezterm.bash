@@ -18,12 +18,12 @@ __cond_src /etc/profile.d/wezterm.sh
 __wezterm_set_user_var() {
     if ! hash base64 2> /dev/null; then
         return
-    fi
-    if [[ -z "${TMUX}" ]]; then
+  fi
+    if [[ -z ${TMUX}   ]]; then
         printf "\033]1337;SetUserVar=%s=%s\007" "$1" "$(echo -n "$2" | base64)"
-    else
+  else
         printf "\033Ptmux;\033\033]1337;SetUserVar=%s=%s\007\033\\" "$1" "$(echo -n "$2" | base64)"
-    fi
+  fi
 }
 export -f __wezterm_set_user_var
 complete -W "" __wezterm_set_user_var
@@ -40,11 +40,11 @@ _wezterm() {
     local i cur prev opts cmd
     local IFS
     COMPREPLY=()
-    if [[ "${BASH_VERSINFO[0]}" -ge 4 ]]; then
+    if [[ ${BASH_VERSINFO[0]} -ge 4   ]]; then
         cur="$2"
-    else
+  else
         cur="${COMP_WORDS[COMP_CWORD]}"
-    fi
+  fi
     prev="$3"
     cmd=""
     opts=""
@@ -317,8 +317,8 @@ _wezterm() {
                 ;;
             *)
                 ;;
-        esac
-    done
+    esac
+  done
 
     case "${cmd}" in
         wezterm)
@@ -326,21 +326,21 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 1 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --config-file)
                     local oldifs
                     if [ -n "${IFS+x}" ]; then
                         oldifs="$IFS"
-                    fi
+          fi
                     IFS=$'\n'
                     COMPREPLY=($(compgen -f "${cur}"))
                     if [ -n "${oldifs+x}" ]; then
                         IFS="$oldifs"
-                    fi
-                    if [[ "${BASH_VERSINFO[0]}" -ge 4 ]]; then
+          fi
+                    if [[ ${BASH_VERSINFO[0]} -ge 4   ]]; then
                         compopt -o filenames
-                    fi
+          fi
                     return 0
                     ;;
                 --config)
@@ -350,7 +350,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -359,13 +359,13 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --cwd)
                     COMPREPLY=()
-                    if [[ "${BASH_VERSINFO[0]}" -ge 4 ]]; then
+                    if [[ ${BASH_VERSINFO[0]} -ge 4   ]]; then
                         compopt -o plusdirs
-                    fi
+          fi
                     return 0
                     ;;
                 --class)
@@ -387,7 +387,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -396,7 +396,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --class)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -405,7 +405,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -414,7 +414,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -423,7 +423,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -432,7 +432,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -441,7 +441,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -450,7 +450,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --tab-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -471,7 +471,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -480,7 +480,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -493,7 +493,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -502,7 +502,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -511,7 +511,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -520,7 +520,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -537,7 +537,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -546,12 +546,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -560,12 +560,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -574,12 +574,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -588,12 +588,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -602,12 +602,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -616,12 +616,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -630,12 +630,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -644,12 +644,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -658,12 +658,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -672,12 +672,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -686,12 +686,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -700,12 +700,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -714,12 +714,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -728,12 +728,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -742,12 +742,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -756,12 +756,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -770,12 +770,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -784,12 +784,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -798,12 +798,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -812,12 +812,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -826,12 +826,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -840,7 +840,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -849,7 +849,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -858,7 +858,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --format)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -867,7 +867,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -876,7 +876,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --format)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -885,7 +885,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -894,7 +894,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -911,7 +911,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -920,12 +920,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -934,7 +934,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --workspace)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -947,7 +947,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -956,7 +956,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -965,7 +965,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -974,7 +974,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --tab-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -987,7 +987,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -996,7 +996,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --window-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1009,7 +1009,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1018,7 +1018,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1034,9 +1034,9 @@ _wezterm() {
                     ;;
                 --cwd)
                     COMPREPLY=()
-                    if [[ "${BASH_VERSINFO[0]}" -ge 4 ]]; then
+                    if [[ ${BASH_VERSINFO[0]} -ge 4   ]]; then
                         compopt -o plusdirs
-                    fi
+          fi
                     return 0
                     ;;
                 --workspace)
@@ -1046,7 +1046,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1055,7 +1055,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1071,9 +1071,9 @@ _wezterm() {
                     ;;
                 --cwd)
                     COMPREPLY=()
-                    if [[ "${BASH_VERSINFO[0]}" -ge 4 ]]; then
+                    if [[ ${BASH_VERSINFO[0]} -ge 4   ]]; then
                         compopt -o plusdirs
-                    fi
+          fi
                     return 0
                     ;;
                 --move-pane-id)
@@ -1083,7 +1083,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1092,12 +1092,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1106,7 +1106,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --pane-id)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1115,7 +1115,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1124,7 +1124,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --class)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1141,7 +1141,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1150,12 +1150,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1164,12 +1164,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1178,12 +1178,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1192,12 +1192,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1206,12 +1206,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1220,12 +1220,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1234,12 +1234,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1248,12 +1248,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1262,12 +1262,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1276,12 +1276,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1290,12 +1290,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1304,12 +1304,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1318,12 +1318,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1332,12 +1332,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1346,12 +1346,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1360,12 +1360,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1374,12 +1374,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1388,12 +1388,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1402,12 +1402,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1416,12 +1416,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1430,12 +1430,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1444,12 +1444,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1458,12 +1458,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1472,12 +1472,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1486,12 +1486,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1500,12 +1500,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1514,12 +1514,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1528,12 +1528,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1542,12 +1542,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1556,12 +1556,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1570,12 +1570,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1584,12 +1584,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1598,12 +1598,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1612,12 +1612,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1626,7 +1626,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --width)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1663,7 +1663,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1672,7 +1672,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --text)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1685,7 +1685,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1694,7 +1694,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --cwd)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1707,7 +1707,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1716,12 +1716,12 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1730,7 +1730,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --baud)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1747,7 +1747,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1756,7 +1756,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --tmux-passthru)
                     COMPREPLY=($(compgen -W "disable enable detect" -- "${cur}"))
@@ -1765,7 +1765,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1774,7 +1774,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --shell)
                     COMPREPLY=($(compgen -W "bash elvish fish power-shell zsh fig" -- "${cur}"))
@@ -1783,7 +1783,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1792,7 +1792,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --key-table)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1801,7 +1801,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1810,7 +1810,7 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --ssh-option)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1831,7 +1831,7 @@ _wezterm() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1840,13 +1840,13 @@ _wezterm() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --cwd)
                     COMPREPLY=()
-                    if [[ "${BASH_VERSINFO[0]}" -ge 4 ]]; then
+                    if [[ ${BASH_VERSINFO[0]} -ge 4   ]]; then
                         compopt -o plusdirs
-                    fi
+          fi
                     return 0
                     ;;
                 --class)
@@ -1866,14 +1866,14 @@ _wezterm() {
                                                               return 0
                                                                        ;;
                 *) COMPREPLY=() ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
-    esac
+  esac
 }
 
-if [[ "${BASH_VERSINFO[0]}" -eq 4 && "${BASH_VERSINFO[1]}" -ge 4 || "${BASH_VERSINFO[0]}" -gt 4 ]]; then
+if [[ ${BASH_VERSINFO[0]} -eq 4 && ${BASH_VERSINFO[1]} -ge 4 || ${BASH_VERSINFO[0]} -gt 4       ]]; then
     complete -F _wezterm -o nosort -o bashdefault -o default wezterm
 else
     complete -F _wezterm -o bashdefault -o default wezterm

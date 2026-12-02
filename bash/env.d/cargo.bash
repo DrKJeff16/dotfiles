@@ -6,13 +6,9 @@
 
 ! _cmd 'cargo' 'rustc' && return
 
-if _cmd 'cargo' && [[ -d "$HOME/.cargo/bin" ]]; then
-    __append2path "$HOME/.cargo/bin"
-fi
+[[ -d "$HOME/.cargo/bin" ]] && __append2path "$HOME/.cargo/bin"
 
-if _cmd 'rustc'; then
-    COMP_PATH="$(rustc --print sysroot)/etc/bash_completion.d/cargo"
-    [[ -f "${COMP_PATH}" ]] && . "${COMP_PATH}"
+COMP_PATH="$(rustc --print sysroot)/etc/bash_completion.d/cargo"
+[[ -r ${COMP_PATH}   ]] && . "${COMP_PATH}"
 
-    unset COMP_PATH
-fi
+unset COMP_PATH

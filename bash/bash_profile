@@ -3,7 +3,7 @@
 #
 # shellcheck shell=bash disable=SC1091,SC2237,SC2016,SC2046 enable=require-double-brackets
 
-[[ "$XDG_SESSION_TYPE" = "wayland" ]] && export MOZ_ENABLE_WAYLAND=1
+[[ $XDG_SESSION_TYPE == "wayland"  ]] && export MOZ_ENABLE_WAYLAND=1
 if [[ -f "$HOME/.bashrc" ]]; then
     . "$HOME/.bashrc" || printf "BAD SOURCING!\n" 2>&1
 fi
@@ -11,3 +11,5 @@ fi
 if _cmd 'rbenv'; then
     eval "$(rbenv init - --no-rehash bash)"
 fi
+
+# vim: set ft=bash ts=2 sts=2 sw=2 et ai si sta ci pi:

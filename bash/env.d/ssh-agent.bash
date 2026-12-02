@@ -1,4 +1,4 @@
-if [[ $- != *i* ]] || ! _cmd 'ssh-agent' || [[ -z ${XDG_RUNTIME_DIR+X} ]] || ! [[ -d "$XDG_RUNTIME_DIR" ]]; then
+if [[ $- != *i* ]] || ! _cmd 'ssh-agent' || [[ -z ${XDG_RUNTIME_DIR+X} ]] || ! [[ -d $XDG_RUNTIME_DIR   ]]; then
     return
 fi
 
@@ -13,5 +13,5 @@ fi
 
 if ! pgrep -u "$USER" ssh-agent &> /dev/null; then
     ssh-agent -t 1h | tee "$XDG_RUNTIME_DIR/ssh-agent.env" &> /dev/null
-    ! [[ -f "$SSH_AUTH_SOCK" ]] && . "$XDG_RUNTIME_DIR"/ssh-agent.env &> /dev/null
+    ! [[ -f $SSH_AUTH_SOCK   ]] && . "$XDG_RUNTIME_DIR"/ssh-agent.env &> /dev/null
 fi

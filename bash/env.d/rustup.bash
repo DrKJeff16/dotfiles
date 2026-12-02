@@ -1,11 +1,11 @@
 _rustup() {
     local i cur prev opts cmd
     COMPREPLY=()
-    if [[ "${BASH_VERSINFO[0]}" -ge 4 ]]; then
+    if [[ ${BASH_VERSINFO[0]} -ge 4   ]]; then
         cur="$2"
-    else
+  else
         cur="${COMP_WORDS[COMP_CWORD]}"
-    fi
+  fi
     prev="$3"
     cmd=""
     opts=""
@@ -380,8 +380,8 @@ _rustup() {
                 ;;
             *)
                 ;;
-        esac
-    done
+    esac
+  done
 
     case "${cmd}" in
         rustup)
@@ -389,12 +389,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 1 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -403,12 +403,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -417,12 +417,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -431,12 +431,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -445,7 +445,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -458,7 +458,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -467,12 +467,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -481,12 +481,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -495,12 +495,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -509,12 +509,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -523,12 +523,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -537,7 +537,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -546,7 +546,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -555,7 +555,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -568,7 +568,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -577,12 +577,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -591,7 +591,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -600,7 +600,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -609,12 +609,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -623,12 +623,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -637,12 +637,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -651,12 +651,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -665,12 +665,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -679,12 +679,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -693,12 +693,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -707,12 +707,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -721,12 +721,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -735,12 +735,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -749,12 +749,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -763,12 +763,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -777,12 +777,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -791,12 +791,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -805,12 +805,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -819,12 +819,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -833,12 +833,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -847,12 +847,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -861,12 +861,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -875,12 +875,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -889,12 +889,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -903,12 +903,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -917,12 +917,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -931,12 +931,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -945,12 +945,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -959,12 +959,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -973,12 +973,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -987,12 +987,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1001,12 +1001,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1015,12 +1015,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1029,12 +1029,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1043,12 +1043,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1057,12 +1057,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1071,12 +1071,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1085,12 +1085,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1099,12 +1099,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1113,12 +1113,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1127,12 +1127,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1141,12 +1141,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1155,12 +1155,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1169,12 +1169,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1183,12 +1183,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1197,12 +1197,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1211,12 +1211,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1225,7 +1225,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --profile)
                     COMPREPLY=($(compgen -W "minimal default complete" -- "${cur}"))
@@ -1250,7 +1250,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1259,7 +1259,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1268,7 +1268,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1277,12 +1277,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1291,12 +1291,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1305,12 +1305,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1319,12 +1319,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1333,12 +1333,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1347,12 +1347,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1361,12 +1361,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1375,7 +1375,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --path)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1384,7 +1384,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1393,7 +1393,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --path)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1402,7 +1402,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1411,12 +1411,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1425,12 +1425,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1439,12 +1439,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1453,12 +1453,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1467,12 +1467,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1481,12 +1481,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1495,12 +1495,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1509,12 +1509,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1523,12 +1523,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1537,12 +1537,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1551,12 +1551,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1565,12 +1565,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1579,12 +1579,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1593,12 +1593,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1607,12 +1607,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1621,12 +1621,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1635,12 +1635,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1649,12 +1649,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1663,12 +1663,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1677,12 +1677,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1691,12 +1691,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1705,12 +1705,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1719,12 +1719,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1733,12 +1733,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1747,12 +1747,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1761,12 +1761,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1775,12 +1775,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1789,12 +1789,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1803,12 +1803,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1817,12 +1817,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1831,12 +1831,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1845,7 +1845,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1854,7 +1854,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1863,12 +1863,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1877,12 +1877,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1891,12 +1891,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1905,12 +1905,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1919,12 +1919,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1933,7 +1933,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1942,7 +1942,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1951,7 +1951,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -1960,7 +1960,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1969,12 +1969,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1983,12 +1983,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -1997,12 +1997,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2011,12 +2011,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2025,12 +2025,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2039,12 +2039,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2053,12 +2053,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 4 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2067,7 +2067,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --profile)
                     COMPREPLY=($(compgen -W "minimal default complete" -- "${cur}"))
@@ -2092,7 +2092,7 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2101,12 +2101,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2115,12 +2115,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2129,12 +2129,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 3 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2143,12 +2143,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2157,12 +2157,12 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
@@ -2171,7 +2171,7 @@ _rustup() {
             if [[ ${cur} == -* || ${COMP_CWORD} -eq 2 ]]; then
                 COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
                 return 0
-            fi
+      fi
             case "${prev}" in
                 --toolchain)
                     COMPREPLY=($(compgen -f "${cur}"))
@@ -2180,14 +2180,14 @@ _rustup() {
                 *)
                     COMPREPLY=()
                     ;;
-            esac
+      esac
             COMPREPLY=($( compgen -W "${opts}" -- "${cur}"))
             return 0
             ;;
-    esac
+  esac
 }
 
-if [[ "${BASH_VERSINFO[0]}" -eq 4 ]] && [[ "${BASH_VERSINFO[1]}" -ge 4 ]] || [[ "${BASH_VERSINFO[0]}" -gt 4 ]]; then
+if [[ ${BASH_VERSINFO[0]} -eq 4   ]] && [[ ${BASH_VERSINFO[1]} -ge 4   ]] || [[ ${BASH_VERSINFO[0]} -gt 4   ]]; then
     complete -F _rustup -o nosort -o bashdefault -o default rustup
 else
     complete -F _rustup -o bashdefault -o default rustup
