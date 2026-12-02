@@ -1,0 +1,9 @@
+[Unit]
+Description=Update Spacemacs on a daily basis
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target

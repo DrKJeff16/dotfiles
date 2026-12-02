@@ -1,0 +1,9 @@
+[Unit]
+Description=Empty the trash on a daily basis
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target

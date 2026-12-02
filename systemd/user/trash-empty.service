@@ -1,0 +1,6 @@
+[Unit]
+Description=Empty the trash
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/trash-empty -f

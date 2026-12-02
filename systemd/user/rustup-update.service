@@ -1,0 +1,8 @@
+[Unit]
+Description=Update rustup
+Wants=network.target
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rustup update
