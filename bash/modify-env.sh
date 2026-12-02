@@ -2,18 +2,20 @@
 
 DEFAULT_OP="export"
 OP=""
-OPTIONS=":hv"
+OPTIONS=":hvf"
+
+VERBOSE=0
 
 _cmd() {
     if [[ $# -eq 0 ]]; then
         error "What command?"
         return 127
-    fi
+  fi
 
     while [[ $# -gt 0 ]]; do
         command -v "$1" &> /dev/null || return 1
         shift
-    done
+  done
     return 0
 }
 
@@ -23,12 +25,19 @@ _die() {
     if [[ $# -gt 0 ]]; then
         EC="$1"
         shift
-    fi
+  fi
     exit "$EC"
 }
 
 _usage() {
-    _die
+    local EC=0
+
+    if [[ $# -gt 0 ]]; then
+        EC="$1"
+        shift
+  fi
+
+    _die "$EC"
 }
 
 _import_files() {
@@ -39,15 +48,15 @@ _import_files() {
         "$HOME/.bash_logout"
         "$HOME/.bash_profile"
         "$HOME/.bashrc"
-    )
+  )
     for F in "${origins[@]}"; do
-        if [[ -r "$F" ]]; then
+        if [[ -r $F   ]]; then
             cp -vi "$F" ./bash/"$(basename "$F" | cut -d '.' -f2-)" || true
-        fi
-    done
+    fi
+  done
 
     rm -rf ./bash/env.d
-    cp -rv "$HOME/.env.d" ./bash/env.d
+    cp -rv "$HOME/.env.d" ./bash/env.d || return 1
     return 0
 }
 
@@ -59,12 +68,12 @@ _export_files() {
         "bash_logout"
         "bash_profile"
         "bashrc"
-    )
-    for F in "${origins[@]}"; do
-        if [[ -r ./bash/"$F" ]]; then
-            cp -vi ./bash/"$F" "$HOME/.${F}" || true
-        fi
-    done
+  )
+    for F in ./bash/bash*; do
+        if [[ -r $F   ]]; then
+            cp -vi "$F" "$HOME/.$(basename "$F")" || true
+    fi
+  done
 
     rm -rf "$HOME/.env.d"
     cp -rv ./bash/env.d "$HOME/.env.d"
@@ -76,11 +85,21 @@ _export_files() {
 if [[ $# -eq 0 ]]; then
     OP="${DEFAULT_OP}"
 else
+    while getopts "$OPTIONS" OPTION; do
+        case "$OPTION" in
+            h) _usage 0 ;;
+            v) VERBOSE=1 ;;
+            f) FORCE=1 ;;
+            *) _usage 1 ;;
+    esac
+  done
+    shift $((OPTIND - 1))
+
     case "$1" in
         "import") OP="import" ;;
         "export") OP="export" ;;
         *) _usage 1 ;;
-    esac
+  esac
 fi
 
 case "$OP" in
