@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+
+DEFAULT_OP="export"
+OP=""
+OPTIONS=":hv"
+
+_cmd() {
+    if [[ $# -eq 0 ]]; then
+        error "What command?"
+        return 127
+    fi
+
+    while [[ $# -gt 0 ]]; do
+        command -v "$1" &> /dev/null || return 1
+        shift
+    done
+    return 0
+}
+
+_die() {
+    local EC=0
+
+    if [[ $# -gt 0 ]]; then
+        EC="$1"
+        shift
+    fi
+    exit "$EC"
+}
+
+_usage() {
+    _die
+}
+
+_import_files() {
+    local origins=(
+        "$HOME/.bash_aliases"
+        "$HOME/.bash_completion"
+        "$HOME/.bash_functions"
+        "$HOME/.bash_logout"
+        "$HOME/.bash_profile"
+        "$HOME/.bashrc"
+    )
+    for F in "${origins[@]}"; do
+        if [[ -r "$F" ]]; then
+            cp -vi "$F" ./bash/"$(basename "$F" | cut -d '.' -f2-)" || true
+        fi
+    done
+    return 0
+}
+
+_export_files() {
+    local origins=(
+        "bash_aliases"
+        "bash_completion"
+        "bash_functions"
+        "bash_logout"
+        "bash_profile"
+        "bashrc"
+    )
+    for F in "${origins[@]}"; do
+        if [[ -r ./bash/"$F" ]]; then
+            cp -vi ./bash/"$F" "$HOME/.${F}" || true
+        fi
+    done
+    return 0
+}
+
+! _cmd 'cp' 'basename' 'cut' && _die 127
+
+if [[ $# -eq 0 ]]; then
+    OP="${DEFAULT_OP}"
+else
+    case "$1" in
+        "import") OP="import" ;;
+        "export") OP="export" ;;
+        *) _usage 1 ;;
+    esac
+fi
+
+case "$OP" in
+    "export") _export_files || _die 1 ;;
+    "import") _import_files || _die 1 ;;
+esac
+
+_die 0

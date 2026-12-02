@@ -7,12 +7,21 @@ shopt -s progcomp_alias
 
 if [[ "$(whoami)" != "root" ]] && [[ $UID -ne 0 ]]; then
     if _cmd 'sudo'; then
-        __simple_alias sudo 'sudo ' doas 'doas ' visudo 'sudo EDITOR="$EDITOR" visudo'
-    elif _cmd 'doas'; then
-        # opendoas, from BSD. It comes second as it's used as backup for sudo.
-        __simple_alias doas 'doas ' sudo 'doas '
+        __simple_alias \
+            sudo 'sudo ' \
+            doas 'doas ' \
+            visudo 'sudo visudo'
+
+    elif _cmd 'doas'; then # opendoas, from BSD. It comes second as it's used as backup for sudo.
+        __simple_alias \
+            doas 'doas ' \
+            sudo 'doas '
+
     else
-        __simple_alias doas ': ; ' sudo ': ; '
+        __simple_alias \
+            doas ': ; ' \
+            sudo ': ; '
+
     fi
 
     __cmd_alias_complete_alias \
@@ -42,10 +51,10 @@ if [[ "$(whoami)" != "root" ]] && [[ $UID -ne 0 ]]; then
     fi
 
     __alias_complete_alias \
-        smkdir 'sudo mkdir -v' \
-        smv 'sudo mv -v' \
-        srm 'sudo rm -v' \
-        srmdir 'sudo rmdir -v' \
+        smkdir 'sudo mkdir' \
+        smv 'sudo mv' \
+        srm 'sudo rm' \
+        srmdir 'sudo rmdir' \
         stee 'sudo tee'
 
     if _cmd 'pacman'; then
@@ -53,13 +62,15 @@ if [[ "$(whoami)" != "root" ]] && [[ $UID -ne 0 ]]; then
             'pacman' pacman 'sudo pacman' \
             'pacman-key' pacman-key 'sudo pacman-key' \
             'pacman-mirrors' pacman-mirrors 'sudo pacman-mirrors' \
+            'cachyos-rate-mirrors' cachyos-rate-mirrors 'sudo cachyos-rate-mirrors' \
             'reflector' reflector 'sudo reflector'
 
-        __cmd_alias_no_complete 'reflector' upd_mirrors 'reflector -c US --latest 16 --protocol https -a 6 --sort rate --save /etc/pacman.d/mirrorlist'
+        __cmd_alias_no_complete \
+            'reflector' upd_mirrors 'reflector -c US --latest 16 --protocol https -a 6 --sort rate --save /etc/pacman.d/mirrorlist'
 
-        if ! _cmd 'bak_pkgs'; then
-            __alias_no_complete bak_pkgs 'pacman -Q | cut -d " " -f1 >| ~/.packages.list'
-        fi
+        ! _cmd 'bak_pkgs' \
+            && __alias_no_complete \
+            bak_pkgs 'pacman -Q | cut -d " " -f1 >| ~/.packages.list'
 
         __cmd_alias_complete_alias \
             'archlinux-java' archlinux-java 'sudo archlinux-java' \
@@ -181,7 +192,7 @@ __simple_alias \
     mount 'mount -v' \
     mv 'mv -v' \
     rm 'rm -v' \
-    rmdir 'rmdir -v' \
+    rmdir 'rmdir -pv' \
     umount 'umount -v'
 
 __alias_complete_alias \
@@ -202,6 +213,7 @@ __alias_no_complete \
     goenv 'pd "$ENVD"' \
     hdel 'history -c; echo -n >| "$HISTFILE"' \
     nwenv '"$EDITOR" "$HOME/.bashrc" +"cd $HOME"' \
+    bashrc 'nwenv' \
     ppd 'popd 2> /dev/null && ls -A' \
     qt 'exit 0' \
     qth 'hdel; qt' \
@@ -237,7 +249,7 @@ __cmd_alias \
     'luacheck' luacheck 'luacheck -q --codes' \
     'nvim' nvi 'nvim' \
     'rg' rg 'rg --hyperlink-format=kitty' \
-    'yt-dlp' yt-dlp 'yt-dlp --prefer-free-formats --prefer-ffmpeg'
+    'yt-dlp' yt-dlp 'yt-dlp --prefer-free-formats'
 
 if _cmd 'python3'; then
     __alias_complete_alias \
@@ -410,7 +422,7 @@ fi
 __cmd_alias_no_complete \
     'luarocks' upd_luarocks "for P in \$(luarocks list --local --outdated 2> /dev/null | tail -n +5  | grep -E '^[a-zA-Z0-9]'); do luarocks install --local \"\$P\" || break; done; unset P"
 
-__cmd_alias 'vscodium' code 'vscodium '
+__cmd_alias 'vscodium' code 'vscodium'
 
 if _cmd 'vscodium'; then
     export CODIUMRC="$HOME/.config/VSCodium/User/settings.json"
@@ -424,6 +436,7 @@ fi
 if _cmd 'prime-run'; then
     __simple_alias prime-run 'prime-run '
     __cmd_alias 'hyprland' hyprland 'prime-run hyprland'
+    __cmd_alias 'start-hyprland' start-hyprland 'prime-run start-hyprland'
     __cmd_alias_complete_alias \
         'neovide' neovide 'prime-run neovide' \
         'spotify' spotify 'prime-run spotify'
@@ -442,4 +455,4 @@ if _cmd '__wezterm_set_user_var' '_run_prog'; then
         'vim' vim '_run_prog vim'
 
 fi
-# vim: set ft=bash ts=4 sts=4 sw=4 et:
+# vim: set ft=bash ts=4 sts=4 sw=4 et ai si sta ci pi:

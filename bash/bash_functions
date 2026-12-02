@@ -200,17 +200,15 @@ __append2var() {
     fi
     if eval "test -z \${${VAR}+X}"; then
         eval "export ${VAR}=\"${QRY}\""
-        return $?
-    fi
-    if eval "echo \"\$$VAR\" | grep ':' > /dev/null 2>&1"; then
+    elif eval "echo \"\$$VAR\" | grep ':' > /dev/null 2>&1"; then
         local ARR=()
         local IFS
         IFS=$'\n' ARR=($(eval "echo \$$VAR" | sed 's/:/\n/g'))
         for V in "${ARR[@]}"; do
-        [[ "$QRY" == "$V" ]] && return 1 # If `$QRY`'s value is found in the array
+            [[ "$QRY" == "$V" ]] && return 1 # If `$QRY`'s value is found in the array
         done
+        eval "$VAR=\"${QRY}:\${$VAR}\"" || return 1
     fi
-    eval "$VAR=\"${QRY}:\${$VAR}\"" || return 1
     return 0
 }
 export -f __append2var
@@ -236,7 +234,7 @@ export -f help
 
 # A wrapper for `pushd`
 pd() {
-    ! pushd "$@" 2> /dev/null && return 1
+    pushd "$@" 2> /dev/null || return 1
     ls -A --color=auto
     return 0
 }
@@ -253,16 +251,14 @@ upd_spc() {
         return 127
     fi
 
-    local OLD_CWD
-    OLD_CWD="$(pwd)"
-    if ! cd "$SPC_D" &> /dev/null; then
+    if ! pd "$SPC_D" &> /dev/null; then
         error "Could not enter \`$SPC_D\`!" "Have you checked your permissions?"
         return 127
     fi
 
     local EC=0
     git pull --rebase || EC=1
-    cd "$OLD_CWD" &> /dev/null || EC=2
+    ppd &> /dev/null || EC=2
     return "$EC"
 }
 export -f upd_spc
@@ -279,31 +275,31 @@ _yn() {
     local LIN
     local TRIES=3
     local LIMIT=${#PROMPT[@]}
-    LIMIT=$((LIMIT - 1))
-    while [[ $TRIES -gt 0 ]]; do
-        TRIES=$((TRIES - 1))
-        for I in $(seq 0 $LIMIT); do
-            LIN="${PROMPT[I]}"
-            if [[ $I -eq $LIMIT ]]; then
-                printf "%s[Y/N]: " "$LIN"
-            else
-                printf "%s\n" "$LIN"
+        LIMIT=$((LIMIT - 1))
+        while [[ $TRIES -gt 0 ]]; do
+            TRIES=$((TRIES - 1))
+            for I in $(seq 0 $LIMIT); do
+                LIN="${PROMPT[I]}"
+                if [[ $I -eq $LIMIT ]]; then
+                    printf "%s[Y/N]: " "$LIN"
+                else
+                    printf "%s\n" "$LIN"
+                fi
+            done
+            if [[ $TRIES -le 0 ]]; then
+                error "You exceeded the maximum amount of tries."
+                return 1
             fi
+
+            local ANS
+            read -rp "" ANS
+
+            case "$ANS" in
+                [Yy] | [Yy][Ee][Ss]) return 0 ;;
+                [Nn] | [Nn][Oo]) return 1 ;;
+                *) continue ;;
+            esac
         done
-        if [[ $TRIES -le 0 ]]; then
-            error "You exceeded the maximum amount of tries."
-            return 1
-        fi
-
-        local ANS
-        read -rp "" ANS
-
-        case "$ANS" in
-            [Yy] | [Yy][Ee][Ss]) return 0 ;;
-            [Nn] | [Nn][Oo]) return 1 ;;
-            *) continue ;;
-        esac
-    done
 }
 export -f _yn
 complete -W "" _yn
@@ -344,7 +340,6 @@ up() {
             error "Root reached, stopping"
             break
         fi
-
         if ! cd ..; then
             ERR_UP=1
             break
@@ -546,7 +541,8 @@ gopic() {
     local TARGET="$HOME/Pictures"
     ! [[ -d "$TARGET" ]] && return 127
 
-    if [[ $# -eq 0 ]] && pd "$TARGET"; then
+    if [[ $# -eq 0 ]]; then
+        pd "$TARGET" || return 1
         return 0
     fi
 
@@ -566,7 +562,8 @@ godocs() {
     local TARGET="$HOME/Documents"
     ! [[ -d "$TARGET" ]] && return 127
 
-    if [[ $# -eq 0 ]] && pd "$TARGET"; then
+    if [[ $# -eq 0 ]]; then
+        pd "$TARGET" || return 1
         return 0
     fi
 
@@ -711,9 +708,9 @@ __pip_alias() {
     local EC=1
     if "$PY_EXE" -m pip -h &> /dev/null; then
         __alias_complete_alias \
-        pip "$PY_EXE -m pip" \
-        pip3 'pip' \
-        || return 1
+            pip "$PY_EXE -m pip" \
+            pip3 'pip' \
+            || return 1
 
     fi
     return 0
@@ -766,13 +763,13 @@ select_cc() {
     fi
     if [[ $HELP -eq 1 ]]; then
         local TXT=(
-        "select_cc"
-        "  usage:    select_cc [-h]"
-        "            select_cc gcc|g++|gnu|default       # CC=gcc,   CXX=g++"
-        "            select_cc clang[++]|llvm            # CC=clang, CXX=clang++"
-        "            select_cc cc|c++                    # CC=gcc,   CXX=g++"
-        ""
-    )
+            "select_cc"
+            "  usage:    select_cc [-h]"
+            "            select_cc gcc|g++|gnu|default       # CC=gcc,   CXX=g++"
+            "            select_cc clang[++]|llvm            # CC=clang, CXX=clang++"
+            "            select_cc cc|c++                    # CC=gcc,   CXX=g++"
+            ""
+        )
 
         if [[ $EC -eq 0 ]]; then
             printf "%s\n" "${TXT[@]}"
@@ -841,7 +838,7 @@ if which 'emacs' &> /dev/null; then
         command emacs "$@" &> /dev/null &
         return 0
     }
-    export -f emacs
+export -f emacs
 fi
 
 if which 'steam' &> /dev/null; then
@@ -858,7 +855,7 @@ if which 'steam' &> /dev/null; then
         fi
         return 0
     }
-    export -f steam
+export -f steam
 fi
 
 if which 'obs' &> /dev/null; then
@@ -870,7 +867,7 @@ if which 'obs' &> /dev/null; then
         fi
         return 0
     }
-    export -f obs
+export -f obs
 fi
 
 if which 'kgpg' &> /dev/null; then
@@ -878,20 +875,47 @@ if which 'kgpg' &> /dev/null; then
     export -f kgpg
 fi
 
-mkd() {
+mkcd() {
     if [[ $# -eq 0 ]]; then
-        error "No directories set!"
+        error "No directory set"
+        return 1
+    fi
+    if [[ $# -gt 1 ]]; then
+        error "Multiple targets are not allowed"
         return 1
     fi
 
-    mkdir -pv "$@" || return 1
-    cl "$@" || return 1
+    local TARGET="$1"
+    mkdir -p "$TARGET" || return 1
+    cd "$TARGET" || return 1
+    ls -A || return 1
     return 0
 }
-export -f mkd
-complete -A directory mkd
+export -f mkcd
+complete -A directory mkcd
 
-_cmd 'filter_histfile' && eval "$(register-python-argcomplete filter_histfile)"
+mkpd() {
+    if [[ $# -eq 0 ]]; then
+        error "No directory set"
+        return 1
+    fi
+    if [[ $# -gt 1 ]]; then
+        error "Multiple targets are not allowed"
+        return 1
+    fi
+
+    local TARGET="$1"
+
+    mkdir -p "$TARGET" || return 1
+    pd "$TARGET" || return 1
+    return 0
+}
+export -f mkpd
+complete -A directory mkpd
+
+if _cmd 'register-python-argcomplete'; then
+    _cmd 'filter_histfile' && eval "$(register-python-argcomplete filter_histfile)"
+fi
 
 ! [[ -d "$SPC_D" ]]  && unset -f upd_spc
 
