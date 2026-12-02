@@ -16,6 +16,14 @@ export HISTSIZE=32500
 shopt -s histappend
 shopt -s expand_aliases
 
+_no_output() {
+  [[ $# -eq 0 ]] && return 127
+
+  "$@" &> /dev/null
+  return $?
+}
+export -f _no_output
+
 _is_dir() {
   [[ $# -eq 0 ]] && return 127
 
@@ -95,10 +103,32 @@ _cmd_which() {
 export -f _cmd_which
 complete -c _cmd_which
 
+_is_alias() {
+  [[ $# -eq 0 ]] && return 127
+  ! _cmd "$1" && return 1
+
+  _no_output alias "$1" || return 1
+  return 0
+}
+export -f _is_alias
+complete -c _is_alias
+
+_is_func() {
+  [[ $# -eq 0 ]] && return 127
+  ! _cmd "$1" && return 1
+
+  [[ "$(command -V "$1" | head -n 1)" != *"function"* ]] && return 1
+  return 0
+}
+export -f _is_func
+complete -c _is_func
+
 export FUNCFILE="$HOME/.bash_functions"
 
-# shellcheck source=./.bash_functions
-_file_readable "$FUNCFILE" && . "$FUNCFILE"
+if _file_readable "$FUNCFILE"; then
+  # shellcheck source=./.bash_functions
+  . "$FUNCFILE"
+fi
 
 _cmd '_create_dotlocals' && _create_dotlocals
 
@@ -118,9 +148,6 @@ fi
 
 _is_dir "$HOME/Documents" && export DOC_D="$HOME/Documents"
 
-export EDITOR='nano'
-export VISUAL='nano'
-
 _is_file "$HOME/.nanorc" && export NANORC="$HOME/.nanorc"
 _is_file "$HOME/.tmux.conf" && export TMUX_CFG="$HOME/.tmux.conf"
 
@@ -131,34 +158,41 @@ if _cmd 'emacs'; then
   _is_dir "$HOME/.emacs.d" && export SPC_D="$HOME/.emacs.d"
   _is_file "$HOME/.spacemacs" && export DOT_SPC="$HOME/.spacemacs"
 
-  export EDITOR='emacs'
-  export VISUAL='emacs'
+  EDITOR='emacs'
+  VISUAL='emacs'
 fi
 if _cmd 'vim'; then
   export VIMRC="$HOME/.vimrc"
   _is_dir "$HOME/.vim" && export DOT_VIM="$HOME/.vim"
 
-  export EDITOR='vim'
-  export VISUAL='vim'
+  EDITOR='vim'
+  VISUAL='vim'
 fi
 if _cmd 'nvim'; then
   export NVIM_CFG="$CONFD/nvim"
   export NVIM_CFG_LUA="$NVIM_CFG/lua"
   export NVIMRC="$NVIM_CFG/init.lua"
-  export MANPAGER='nvim +Man!'
+  MANPAGER='nvim +Man!'
 
-  export EDITOR='nvim'
-  export VISUAL='nvim'
+  EDITOR='nvim'
+  VISUAL='nvim'
 fi
 
-export PAGER='more'
+: "${EDITOR:='nano'}"
+: "${EDITOR:='nano'}"
+export EDITOR
+export VISUAL
+
 if _cmd 'less'; then
-  export PAGER='less'
+  PAGER='less'
   export LESS='-R --use-color -Dd+g$Du+r$'
 fi
+: "${PAGER:='more'}"
+export PAGER
 
 if _cmd 'man'; then
-  [[ -z ${MANPAGER+X} ]] && export MANPAGER="less -R --use-color -Dd+g -Du+r"
+  : "${MANPAGER:="less -R --use-color -Dd+g -Du+r"}"
+  export MANPAGER
 
   MANPATH=""
   _is_dir /usr/man && MANPATH="/usr/man:$MANPATH"
@@ -183,13 +217,17 @@ fi
 export ALIASFILE="$HOME/.bash_aliases"
 _is_file "$HOME/.bash_completion" && export COMPFILE="$HOME/.bash_completion"
 
-# shellcheck source=./.bash_aliases
-_file_readable "$ALIASFILE" && . "$ALIASFILE"
+if _file_readable "$ALIASFILE"; then
+  # shellcheck source=./.bash_aliases
+  . "$ALIASFILE"
+fi
 
-# shellcheck source=./.bash_completion
-_file_readable "$COMPFILE" && . "$COMPFILE"
+if _file_readable "$COMPFILE"; then
+  # shellcheck source=./.bash_completion
+  . "$COMPFILE"
+fi
 
-# =================================================================================================
+# -------------------------------------------------------------------------------------------------
 
 # From here on, load the rest if in an interactive shell
 [[ $- != *i* ]] && return

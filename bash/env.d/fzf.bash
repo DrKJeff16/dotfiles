@@ -497,7 +497,7 @@ __fzf_generic_path_completion() {
                         __fzf_comprun "$4" -q "$leftover" --walker "$walker" --walker-root="$dir" "${rest[@]}"
           fi               | while read -r item; do
                         printf "%q " "${item%$3}$3"
-          done  
+          done
         )
                 matches=${matches% }
                 [[ -z $3   ]] && [[ ${__fzf_nospace_commands-} == *" ${COMP_WORDS[0]} "*  ]] && matches="$matches "

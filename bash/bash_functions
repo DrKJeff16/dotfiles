@@ -920,7 +920,7 @@ format_env() {
   fi
 
     for F in ~/.bash* ~/.env.d/*.bash; do
-        [[ $F != *".bash_history"   ]] && shfmt -ln bash -ci -kp -sr -i 2 -l -s -d -w "$F"
+        [[ $F != *".bash_history"   ]] && shfmt -ln=bash -ci -sr -i=2 -l -s -d -w "$F"
   done
 
     return 0
