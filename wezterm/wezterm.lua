@@ -12,27 +12,25 @@ end
 ---@param fg_procc_name string
 ---@return boolean shell
 local function is_shell(fg_procc_name)
-  local shell_names = { "bash", "zsh", "fish", "sh", "ksh", "dash" }
-  local process = fg_procc_name:match("[^/\\]+$") or fg_procc_name ---@type string
-  for _, shell in ipairs(shell_names) do
+  local process = fg_procc_name:match("[^/\\]+$") or fg_procc_name --[[@as string]]
+  local res = false
+  for _, shell in ipairs({ "bash", "zsh", "fish", "sh", "ksh", "dash" }) do
     if process == shell then
-      return true
+      res = true
+      break
     end
   end
-  return false
+  return res
 end
 
----@type weztermConfig
-local wezterm_config_nvim = plug.require("https://github.com/winter-again/wezterm-config.nvim")
+local wezterm_config_nvim = plug.require("https://github.com/winter-again/wezterm-config.nvim") --[[@as weztermConfig]]
 
 wezterm.on("user-var-changed", function(window, _, name, value)
-  if not wezterm_config_nvim then
-    return
+  if wezterm_config_nvim then
+    window:set_config_overrides(
+      wezterm_config_nvim.override_user_var(window:get_config_overrides() or {}, name, value)
+    )
   end
-
-  window:set_config_overrides(
-    wezterm_config_nvim.override_user_var(window:get_config_overrides() or {}, name, value)
-  )
 end)
 
 wezterm.on("format-tab-title", function(tab)
@@ -56,7 +54,7 @@ wezterm.on("open-uri", function(_, pane, uri)
   if not is_shell(pane:get_foreground_process_name()) then
     -- No shell detected, we're probably connected with SSH, use fallback command
     local edit_cmd = ('%s "$_f"'):format(
-      url.fragment ~= nil and (("%s +%s"):format(editor, url.fragment)) or editor
+      url.fragment and (("%s +%s"):format(editor, url.fragment)) or editor
     )
     local ls_args = "-Ap --hyperlink --group-directories-"
     local file_cmd = [[file --brief --mime-type "$_f" | cut -d/ -f1 || true]]
@@ -123,45 +121,39 @@ wezterm.on("window-config-reloaded", function(window)
 end)
 
 config.window_frame = {
-  font = wezterm.font({
-    family = "FiraCode Nerd Font Mono",
-    weight = "Bold",
-  }),
+  font = wezterm.font({ family = "CaskaydiaCove Nerd Font Mono", weight = "Bold" }),
 }
 config.launch_menu = { { args = { "top" } }, { label = "Bash", args = { "bash", "-l" } } }
 config.window_background_opacity = 1.0
 config.webgpu_force_fallback_adapter = false
 config.mouse_bindings = {
-  { -- Scrolling up while holding CTRL increases the font size
-    event = { Down = { streak = 1, button = { WheelUp = 1 } } },
-    mods = "CTRL",
+  {
     action = act.IncreaseFontSize,
-  },
-  { -- Scrolling down while holding CTRL decreases the font size
-    event = { Down = { streak = 1, button = { WheelDown = 1 } } },
+    event = { Down = { button = { WheelUp = 1 }, streak = 1 } },
     mods = "CTRL",
-    action = act.DecreaseFontSize,
   },
   {
-    event = { Up = { streak = 1, button = "Left" } },
+    action = act.DecreaseFontSize,
+    event = { Down = { button = { WheelDown = 1 }, streak = 1 } },
     mods = "CTRL",
+  },
+  {
     action = act.OpenLinkAtMouseCursor,
+    event = { Up = { button = "Left", streak = 1 } },
+    mods = "CTRL",
   },
   { -- Disable the 'Down' event of CTRL-Click to avoid weird program behaviors
-    event = { Down = { streak = 1, button = "Left" } },
-    mods = "CTRL",
     action = act.Nop,
+    event = { Down = { button = "Left", streak = 1 } },
+    mods = "CTRL",
   },
 }
 
 config.hide_mouse_cursor_when_typing = false
 config.mouse_wheel_scrolls_tabs = false
-config.font_size = 18
+config.font_size = 20
 config.font = wezterm.font({
   family = "FiraCode Nerd Font Mono",
-  stretch = "Normal",
-  style = "Normal",
-  weight = "Regular",
   harfbuzz_features = {
     "calt",
     "case",
@@ -209,172 +201,48 @@ config.font = wezterm.font({
     -- "ss01",
     -- "ss10",
     -- "ss11",
-    -- 'cv01', -- `a`
-    -- 'cv03', -- `i`
-    -- 'cv04', -- `i`
+    "cv01", -- `a`
+    "cv03", -- `i`
+    "cv04", -- `i`
     -- 'cv07',
     -- 'cv08',
     -- 'cv09',
     -- 'cv10',
   },
+  stretch = "Normal",
+  style = "Normal",
+  weight = "Regular",
 })
 
-config.font_colr_rasterizer = "Harfbuzz"
-config.use_dead_keys = false
-config.warn_about_missing_glyphs = false
+config.adjust_window_size_when_changing_font_size = true
+config.anti_alias_custom_block_glyphs = true
 config.audible_bell = "Disabled"
-config.scrollback_lines = 72500
-config.cursor_blink_rate = 500
+config.automatically_reload_config = true
+config.bold_brightens_ansi_colors = "BrightAndBold"
+config.check_for_updates = true
+config.color_scheme = "Tokyo Night Storm (Gogh)"
 config.cursor_blink_ease_in = "EaseIn"
 config.cursor_blink_ease_out = "EaseOut"
+config.cursor_blink_rate = 500
 config.default_cursor_style = "BlinkingBlock"
-config.enable_scroll_bar = false
-config.hide_tab_bar_if_only_one_tab = true
-config.adjust_window_size_when_changing_font_size = true
-config.automatically_reload_config = true
-config.anti_alias_custom_block_glyphs = true
-config.bold_brightens_ansi_colors = "BrightAndBold"
-config.color_scheme = "Tokyo Night Storm (Gogh)"
 config.detect_password_input = true
+config.enable_scroll_bar = false
 config.exit_behavior = "Close"
-config.check_for_updates = true
-
+config.font_colr_rasterizer = "Harfbuzz"
+config.hide_tab_bar_if_only_one_tab = true
 config.hyperlink_rules = wezterm.default_hyperlink_rules()
-
--- make task numbers clickable
--- the first matched regex group is captured in $1.
-table.insert(config.hyperlink_rules, {
-  regex = [[\b[tt](\d+)\b]],
-  format = "https://example.com/tasks/?t=$1",
-})
+config.scrollback_lines = 72500
+config.use_dead_keys = false
+config.warn_about_missing_glyphs = false
 
 -- Make username/project paths clickable. this implies paths like the following are for GitHub.
 -- ("nvim-treesitter/nvim-treesitter"|wbthomason/packer.nvim|wezterm/wezterm|"wezterm/wezterm.git")
 -- as long as a full url hyperlink regex exists above this it should not match a full url to
 -- github or gitlab / bitbucket (i.e. https://gitlab.com/user/project.git is still a whole clickable URL)
 table.insert(config.hyperlink_rules, {
-  regex = [[["]?([\w\d]{1}[-\w\d]+)(/){1}([-\w\d\.]+)["]?]],
   format = "https://www.github.com/$1/$3",
+  regex = [[["]?([\w\d]{1}[-\w\d]+)(/){1}([-\w\d\.]+)["]?]],
 })
-
----@type Log.API
-local log = plug.require("https://github.com/sravioli/log.wz")
-log.setup()
-
----@type Ribbon.Api
-local ribbon = plug.require("https://github.com/sravioli/ribbon.wz")
-ribbon.setup()
-
----@type Chord
-local chord = plug.require("https://github.com/sravioli/chord.wz")
-chord.setup({
-  aliases = {
-    CR = "Enter",
-    ESC = "Escape",
-  },
-  leader = "<Space>",
-  modifiers = {
-    C = "CTRL",
-    S = "SHIFT",
-    A = "ALT",
-    M = "ALT",
-    W = "SUPER",
-  },
-  hints = {
-    separator = " / ",
-  },
-  command = {
-    key = "<leader><Space>",
-    title = "Commands",
-    include_defaults = false,
-  },
-})
-chord.maps(config, {
-  { "<C-S-c>", act.CopyTo("Clipboard"), "copy" },
-  { "<C-S-v>", act.PasteFrom("Clipboard"), "paste" },
-  { "<leader>p", act.ActivateCommandPalette, "command palette" },
-
-  -- Native WezTerm entries pass through.
-  {
-    key = "f",
-    mods = "CTRL|SHIFT",
-    action = act.Search("CurrentSelectionOrEmptyString"),
-    desc = "search",
-  },
-
-  -- Named fields are accepted too.
-  {
-    lhs = "<M-CR>",
-    action = act.ToggleFullScreen,
-    desc = "fullscreen",
-  },
-})
-
-chord.tables(config, {
-  resize_mode = {
-    meta = { i = "R", txt = "RESIZE", bg = "#7aa2f7" },
-    keys = {
-      { "h", act.AdjustPaneSize({ "Left", 5 }), "left" },
-      { "j", act.AdjustPaneSize({ "Down", 5 }), "down" },
-      { "k", act.AdjustPaneSize({ "Up", 5 }), "up" },
-      { "l", act.AdjustPaneSize({ "Right", 5 }), "right" },
-      { "<ESC>", "PopKeyTable", "exit" },
-    },
-  },
-})
-
-chord.tables(config, {
-  resize_mode = {
-    meta = { i = "R", txt = "RESIZE", bg = "#7aa2f7" },
-    keys = {
-      { "h", act.AdjustPaneSize({ "Left", 5 }), "left" },
-      { "j", act.AdjustPaneSize({ "Down", 5 }), "down" },
-      { "k", act.AdjustPaneSize({ "Up", 5 }), "up" },
-      { "l", act.AdjustPaneSize({ "Right", 5 }), "right" },
-      { "<ESC>", "PopKeyTable", "exit" },
-    },
-  },
-})
-
-local resize = chord.mode("resize_mode", {
-  one_shot = false,
-  meta = { i = "R", txt = "RESIZE", bg = "#7aa2f7" },
-  keys = {
-    { "h", act.AdjustPaneSize({ "Left", 5 }), "left" },
-    { "l", act.AdjustPaneSize({ "Right", 5 }), "right" },
-  },
-})
-
-chord.tables(config, { resize })
-table.insert(config.keys, resize:activate("<leader>r", "resize mode"))
-
-chord.command.register({
-  id = "ssh-prod",
-  label = "SSH: production",
-  action = act.SpawnCommandInNewTab({ args = { "ssh", "prod" } }),
-})
-
-chord.command.apply(config, {
-  include_undocumented = true,
-  include_defaults = true,
-  key = "<leader><Space>",
-  title = "Commands",
-  sources = { "key_table" },
-  tables = { "resize_mode", "window_mode" },
-})
-
-chord.overlay.apply(config, {
-  key = "<leader>?",
-  title = "Leader keys",
-  sources = { "keys", "key_table" },
-})
-
-wezterm.on("augment-command-palette", function()
-  return chord.command.palette(config, {
-    prefix = "Chord: ",
-    sources = { "keys", "key_table" },
-  })
-end)
 
 return config
 -- vim: set ts=2 sts=2 sw=2 et ai si sta:
