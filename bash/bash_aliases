@@ -228,6 +228,10 @@ __alias_no_complete \
 ! [[ -z ${WEZTERM_D+X} ]] && __alias_no_complete gowezterm 'pd "$WEZTERM_D"'
 ! [[ -z ${WEZTERMRC+X} ]] && __alias_no_complete edwezterm '"$EDITOR" "$WEZTERMRC"'
 ! [[ -z ${TEMPLD+X} ]] && __alias_no_complete gotmpl 'pd "$TEMPLD"'
+! [[ -z ${MAKORC+X} ]] && __alias_no_complete edmako '"$EDITOR" "$MAKORC"'
+! [[ -z ${BATRC+X} ]] && __alias_no_complete edbat '"$EDITOR" "$BATRC"'
+! [[ -z ${MPV_D+X} ]] && __alias_no_complete gompv 'pd "$MPV_D"'
+! [[ -z ${MPVRC+X} ]] && __alias_no_complete edmpv '"$EDITOR" "$MPVRC"'
 
 if _cmd 'lsd'; then
   __alias_complete_alias tree 'lsd --tree '

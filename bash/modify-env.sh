@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 
-DEFAULT_OP="export"
+DEFAULT_OP="import"
 OP=""
 OPTIONS=":hvf"
 
+FORCE=0
 VERBOSE=0
 
 _cmd() {
@@ -51,7 +52,11 @@ _import_files() {
   )
     for F in "${origins[@]}"; do
         if [[ -r $F   ]]; then
+            if [[ $FORCE -eq 1 ]]; then
+            cp -v "$F" ./bash/"$(basename "$F" | cut -d '.' -f2-)" || true
+      else
             cp -vi "$F" ./bash/"$(basename "$F" | cut -d '.' -f2-)" || true
+      fi
     fi
   done
 
@@ -71,7 +76,11 @@ _export_files() {
   )
     for F in ./bash/bash*; do
         if [[ -r $F   ]]; then
+            if [[ $FORCE -eq 1 ]]; then
+            cp -v "$F" "$HOME/.$(basename "$F")" || true
+      else
             cp -vi "$F" "$HOME/.$(basename "$F")" || true
+      fi
     fi
   done
 
@@ -101,6 +110,8 @@ else
         *) _usage 1 ;;
   esac
 fi
+
+[[ -z $OP   ]] && OP="$DEFAULT_OP"
 
 case "$OP" in
     "export") _export_files || _die 1 ;;
