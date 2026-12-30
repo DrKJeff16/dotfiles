@@ -233,6 +233,7 @@ fi
 [[ $- != *i* ]] && return
 shopt -s checkwinsize
 shopt -s no_empty_cmd_completion
+shopt -s autocd
 export LINES COLUMNS # Export interactive shell dimensions
 
 _cmd 'filter_histfile' && filter_histfile # Filter history, dedup it
