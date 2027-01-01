@@ -67,10 +67,10 @@ end
 function print_info()
   local artist = get_current_track_field("Artist")
   local title = get_current_track_field("Title")
-  print(string.rep("-", 15))
+  print(("-"):rep(15))
   print('Artist: ' .. artist)
   print('Title: ' .. title)
-  print(string.rep("-", 15))
+  print(("-"):rep(15))
 end
 
 -- Display a prompt for user input in Linux or Mac using
