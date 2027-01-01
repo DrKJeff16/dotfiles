@@ -1,0 +1,7 @@
+allow-scripts=discourse,@swc/core,esbuild,electron,core-js,@parcel/watcher
+browser=false
+editor=nvim
+foreground-scripts=true
+json=false
+long=true
+prefix=~/.local
