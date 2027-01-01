@@ -1,0 +1,21 @@
+{
+  "defaults": {
+    "brightness": 1.0,
+    "contrast": 1.0,
+    "enabled": false,
+    "gamma_b": 1.0,
+    "gamma_g": 1.0,
+    "gamma_r": 1.0
+  },
+  "monitors": {
+    "eDP-1": {
+      "brightness": 1.0,
+      "contrast": 1.0,
+      "enabled": true,
+      "gamma_b": 1.0,
+      "gamma_g": 1.0,
+      "gamma_r": 1.0
+    }
+  },
+  "version": 1
+}
