@@ -9,81 +9,69 @@ let g:maplocalleader = ' '
 let g:loaded_netrw       = 1
 let g:loaded_netrwPlugin = 1
 
-set backspace=indent,eol,start
-set encoding=utf-8
+set backspace=indent,eol,start encoding=utf-8
 set hidden
-set splitright
-set splitbelow
-set equalalways
+set splitright splitbelow equalalways
 set mouse=
-" set timeout
-" set timeoutlen=500
-
 set background=dark
+" set timeout timeoutlen=500
 
 " Install vim-plug if not found
-if empty(glob('~/.vim/autoload/plug.vim'))
-    silent! !curl -fLo ~/.vim/autoload/plug.vim --create-dirs
-                \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+if empty(expand('~/.vim/autoload/plug.vim'))
+  silent! !curl -fLo ~/.vim/autoload/plug.vim --create-dirs
+        \ https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 endif
 
 " Run PlugInstall if there are missing plugins
 augroup plug_au
-    au!
-    au VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
-                \ | PlugInstall --sync
-                \ | source $MYVIMRC
-                \ | endif
+  au!
+  au VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+        \ | PlugInstall --sync
+        \ | so $MYVIMRC
+        \ | endif
 augroup END
 
 function! s:plug_doc()
-    let name = matchstr(getline('.'), '^- \zs\S\+\ze:')
-    if has_key(g:plugs, name)
-        for doc in split(globpath(g:plugs[name].dir, 'doc/*.txt'), '\n')
-            execute 'tabe' doc
-        endfor
-    endif
+  let name = matchstr(getline('.'), '^- \zs\S\+\ze:')
+  if has_key(g:plugs, name)
+    for doc in split(globpath(g:plugs[name].dir, 'doc/*.txt'), '\n')
+      execute 'tabe' doc
+    endfor
+  endif
 endfunction
 
 function s:help_close()
-    if getbufvar(bufname(), '&buftype', 'ERROR') ==# 'help'
-        execute 'helpclose'
-    endif
+  if getbufvar(bufname(), '&buftype', 'ERROR') ==# 'help'
+    execute 'helpclose'
+  endif
 endfunction
 
 augroup PlugHelp
-    au!
-    au FileType vim-plug nnoremap <buffer><silent> H :call <SID>plug_doc()<CR>
+  au!
+  au FileType vim-plug nnoremap <buffer><silent> H :call <SID>plug_doc()<CR>
 augroup END
 
 augroup custom_maps
-    au!
-    au FileType help nnoremap <buffer><silent> q :call <SID>help_close()<CR>
-    au FileType vim-plug nnoremap <buffer><silent> q :bdelete!<CR>
+  au!
+  au FileType help nnoremap <buffer><silent> q :call <SID>help_close()<CR>
+  au FileType vim-plug nnoremap <buffer><silent> q :bdelete!<CR>
 augroup END
 
 call plug#begin()
 Plug 'junegunn/vim-plug'
 
 Plug 'editorconfig/editorconfig-vim'
-Plug 'vim-scripts/L9'
-Plug 'vim-scripts/UTL.vim', { 'as': 'UTL' }
-
 Plug 'liuchengxu/vim-which-key', { 'as': 'WhichKey' }
-
-Plug 'vlime/vlime', { 'rtp': 'vim/' }
-
+Plug 'mhinz/vim-startify', { 'as': 'Startify' }
+Plug 'farmergreg/vim-lastplace', { 'as': 'lastplace' }
 Plug 'vim-scripts/Auto-Pairs'
-Plug 'junegunn/vim-easy-align', { 'as': 'EasyAlign' }
 
 if executable('rustc')
-    Plug 'rust-lang/rust.vim', { 'as': 'rust' }
+  Plug 'rust-lang/rust.vim', { 'as': 'rust' }
 endif
 
 Plug 'itchyny/lightline.vim', { 'as': 'LightLine' }
 Plug 'preservim/nerdtree', { 'as': 'NERDTree' } | Plug 'ryanoasis/vim-devicons', { 'as': 'DevIcons' }
-
-" Plug 'mattn/emmet-vim', { 'as': 'Emmet' }
 
 Plug 'pineapplegiant/spaceduck'
 Plug 'dracula/vim', { 'as': 'dracula' }
@@ -94,17 +82,37 @@ Plug 'colepeters/spacemacs-theme.vim', { 'as': 'spacemacs' }
 Plug 'joshdick/onedark.vim', { 'as': 'OneDark' }
 
 Plug 'tpope/vim-sensible'
-Plug 'tpope/vim-commentary'
+Plug 'tpope/vim-commentary', { 'as': 'Commentary' }
 Plug 'tpope/vim-markdown'
-Plug 'tpope/vim-endwise'
-
-if executable('doxygen')
-    Plug 'vim-scripts/DoxygenToolkit.vim', { 'as': 'DoxygenToolkit' }
-endif
-
+Plug 'tpope/vim-endwise', { 'as': 'Endwise' }
 Plug 'Townk/vim-autoclose', { 'as': 'autoclose' }
 
+if executable('python')
+  Plug 'pixelneo/vim-python-docstring'
+
+  let g:python_style = 'numpy'
+endif
+
 Plug 'prabirshrestha/asyncomplete.vim' | Plug 'prabirshrestha/async.vim'
+inoremap <silent><expr> <Tab>
+      \ pumvisible() ? "\<C-n>" :
+      \ <SID>check_back_space() ? "\<Tab>" :
+      \ asyncomplete#force_refresh()
+
+inoremap <silent><expr> <S-Tab>
+      \ pumvisible() ? "\<C-p>" :
+      \ <SID>check_back_space() ? "\<S-Tab>" :
+      \ asyncomplete#force_refresh()
+
+inoremap <silent><expr> <CR>
+      \ pumvisible() ? asyncomplete#close_popup() :
+      \ "\<CR>"
+inoremap <silent><expr> <C-e>
+      \ pumvisible() ? asyncomplete#cancel_popup() :
+      \ "\<C-e>"
+
+imap <C-Space> <Plug>(asyncomplete_force_refresh)
+
 Plug 'prabirshrestha/asyncomplete-lsp.vim' | Plug 'prabirshrestha/vim-lsp' | Plug 'mattn/vim-lsp-settings'
 Plug 'prabirshrestha/asyncomplete-buffer.vim'
 Plug 'prabirshrestha/asyncomplete-file.vim'
@@ -112,76 +120,53 @@ Plug 'prabirshrestha/asyncomplete-necovim.vim' | Plug 'Shougo/neco-vim'
 Plug 'prabirshrestha/asyncomplete-necosyntax.vim' | Plug 'Shougo/neco-syntax'
 
 if executable('zsh')
-    Plug 'yuys13/asyncomplete-zsh.vim'
+  Plug 'yuys13/asyncomplete-zsh.vim'
 endif
 
 if executable('git')
-    Plug 'laixintao/asyncomplete-gitcommit'
-    Plug 'tpope/vim-fugitive'
-    Plug 'airblade/vim-gitgutter', { 'as': 'GitGutter' }
+  Plug 'laixintao/asyncomplete-gitcommit'
+  Plug 'tpope/vim-fugitive', { 'as': 'Fugitive' }
+  Plug 'airblade/vim-gitgutter', { 'as': 'GitGutter' }
 endif
 
+Plug 'w0rp/ale', { 'as': 'ALE' }
+let g:ale_fix_on_save = 1
+
 if executable('clang')
-    Plug 'keremc/asyncomplete-clang.vim'
+  Plug 'keremc/asyncomplete-clang.vim'
 endif
 
 call plug#end()
 
 set guifont=FiraCode\ Nerd\ Font\ Mono\ 19
 
-packadd nohlsearch
+packadd! nohlsearch
+packadd! hlyank
 
-set nowrap
-set formatoptions=jqnl
+set nowrap formatoptions=jqnl
 set smartcase noignorecase
-
-set number
-set norelativenumber
-set signcolumn=yes
-set omnifunc=syntaxcomplete#Complete
-set completeopt=menu,menuone,noinsert,noselect,preview
-
-set noerrorbells
-set novisualbell
-set t_vb=
-set belloff=all
-
-set wildmenu
-set showcmd
-set title
-set ruler
-set laststatus=2
-set showtabline=2
-set noshowmode
-set autoread
-set confirm
-set hlsearch
-set incsearch
-set showmatch
-set tabstop=4
-set softtabstop=4
-set shiftwidth=4
-set expandtab
-set autoindent
-set smartindent
-set smarttab
-set nocopyindent
-set nopreserveindent
+set number norelativenumber signcolumn=yes
+set noerrorbells novisualbell  t_vb= belloff=all
+set wildmenu showcmd title ruler laststatus=2 showtabline=2 noshowmode
+set autoread confirm
+set hlsearch incsearch showmatch
+set tabstop=4 softtabstop=4 shiftwidth=4 expandtab
+set autoindent smartindent smarttab copyindent preserveindent
 
 if !has('gui_running')
-    set t_Co=256
+  set t_Co=256
 endif
 
 if exists('+termguicolors')
-    set termguicolors
+  set termguicolors
 endif
 
-" silent! colorscheme spaceduck
+silent! colorscheme spaceduck
 " silent! colorscheme dracula
 " silent! colorscheme space-vim-dark
 " silent! colorscheme molokai
 " silent! colorscheme onedark
-silent! colorscheme catppuccin_frappe
+" silent! colorscheme catppuccin_frappe
 
 tnoremap <silent> <Esc> <C-\><C-n>
 
@@ -189,30 +174,22 @@ nnoremap <silent> <leader> :WhichKey '<Space>'<CR>
 nnoremap <silent> <localleader> :WhichKey '<Space>'<CR>
 
 let g:lightline = {
-            \ 'colorscheme': 'catppuccin_frappe',
-            \ }
+      \ 'colorscheme': 'catppuccin_frappe',
+      \ }
 
 au! CompleteDone * if pumvisible() == 0 | pclose | endif
 
 
 function! s:check_back_space() abort
-    let col = col('.') - 1
-    return !col || getline('.')[col - 1]  =~ '\s'
+  let col = col('.') - 1
+  return !col || getline('.')[col - 1]  =~ '\s'
 endfunction
 
 imap <silent> jj <Esc>
 
-inoremap <silent><expr> <Tab>
-            \ pumvisible() ? "\<C-n>" :
-            \ <SID>check_back_space() ? "\<Tab>" :
-            \ asyncomplete#force_refresh()
-inoremap <silent><expr> <S-Tab>
-            \ pumvisible() ? "\<C-p>" :
-            \ <SID>check_back_space() ? "\<S-Tab>" :
-            \ asyncomplete#force_refresh()
-inoremap <silent><expr> <CR>    pumvisible() ? asyncomplete#close_popup() : "\<CR>"
-inoremap <silent><expr> <C-e>   pumvisible() ? asyncomplete#cancel_popup() : "\<C-e>"
-imap <C-Space> <Plug>(asyncomplete_force_refresh)
+let g:ale_fixers = {
+      \   '*': ['remove_trailing_lines', 'trim_whitespace'],
+      \ }
 
 let g:webdevicons_enable = 1
 let g:webdevicons_enable_nerdtree = 1
@@ -224,315 +201,290 @@ let g:DevIconsEnableFolderPatternMatching = 1
 let g:DevIconsEnableFolderExtensionPatternMatching = 1
 
 let g:fzf_vim = {
-            \   'preview_window': ['hidden,right,50%,<70(up,40%)', 'ctrl-/'],
-            \   'buffers_jump': 1,
-            \   'grep_multi_line': 1,
-            \   'commits_log_options': '--graph --color=always --format="%C(auto)%h%d %s %C(black)%C(bold)%cr"',
-            \   'commands_expect': 'alt-enter,ctrl-x',
-            \   'buffers_options': ['--style', 'full', '--border-label', ' Open Buffers '],
-            \ }
+      \   'preview_window': ['hidden,right,50%,<70(up,40%)', 'ctrl-/'],
+      \   'buffers_jump': 1,
+      \   'grep_multi_line': 1,
+      \   'commits_log_options': '--graph --color=always --format="%C(auto)%h%d %s %C(black)%C(bold)%cr"',
+      \   'commands_expect': 'alt-enter,ctrl-x',
+      \   'buffers_options': ['--style', 'full', '--border-label', ' Open Buffers '],
+      \ }
 
 let g:lsp_preview_float = 1
 let g:lsp_diagnostics_virtual_text_align = 'right' " Can be 'after', 'right', 'below' (default) or 'above'
 let g:lsp_inlay_hints_enabled = 1
 let g:lsp_inlay_hints_mode = {
-            \   'normal': ['curline'],
-            \ }
+      \   'normal': ['curline'],
+      \ }
 let g:lsp_fold_enabled = 0
 let g:lsp_semantic_enabled = 1
-let g:lsp_untitled_buffer_enabled = 0
+let g:lsp_untitled_buffer_enabled = 1
 let g:lsp_diagnostics_enabled = 1
 let g:lsp_diagnostics_float_cursor = 1
 let g:lsp_settings_root_markers = [
-            \   '.bzr',
-            \   '.git',
-            \   '.git/',
-            \   '.hg',
-            \   '.luarc.json',
-            \   '.neoconf.json',
-            \   '.svn',
-            \   'LICENSE',
-            \   'neoconf.json',
-            \   'pyproject.toml',
-            \   'Pipenv',
-            \   'Pipenv.lock',
-            \ ]
+      \   '.bzr',
+      \   '.git',
+      \   '.git/',
+      \   '.hg',
+      \   '.luarc.json',
+      \   '.neoconf.json',
+      \   '.svn',
+      \   'LICENSE',
+      \   'Pipenv',
+      \   'Pipenv.lock',
+      \   'neoconf.json',
+      \   'pyproject.toml',
+      \ ]
 let g:lsp_settings = {
-            \   'pylsp-all': {
-            \     'workspace_config': {
-            \       'pylsp': {
-            \         'configurationSources': ['flake8']
-            \       },
-            \     },
-            \   },
-            \ }
+      \   'pylsp-all': {
+      \     'workspace_config': {
+      \       'pylsp': {
+      \         'configurationSources': ['flake8']
+      \       },
+      \     },
+      \   },
+      \ }
 
 function! s:check_back_space() abort
-    let col = col('.') - 1
-    return !col || getline('.')[col - 1]  =~ '\s'
+  let col = col('.') - 1
+  return !col || getline('.')[col - 1]  =~ '\s'
 endfunction
 
 if executable('lua-language-server')
-    let g:vim_lsp_settings_lua_language_server_workspace_config = {
-                \  'Lua': {
-                \    'color': {
-                \      'mode': 'Semantic',
-                \    },
-                \    'completion': {
-                \      'callSnippet': 'Replace',
-                \      'displayContext': 20,
-                \      'showParams': v:true,
-                \      'showWord': 'Fallback',
-                \      'enable': v:true,
-                \      'keywordSnippet': 'Replace',
-                \    },
-                \    'diagnostics': {
-                \      'enable': v:true,
-                \      'globals': [
-                \          'vim',
-                \      ],
-                \      'ignoredFiles': 'Opened',
-                \      'workspaceEvent': 'OnChanged',
-                \    },
-                \    'hint': {
-                \      'arrayIndex': 'Enable',
-                \      'enable': v:true,
-                \      'setType': v:false,
-                \    },
-                \    'runtime': {
-                \      'builtin': {
-                \        'basic': 'default',
-                \        'bit': 'default',
-                \        'bit32': 'default',
-                \        'builtin': 'default',
-                \        'coroutine': 'default',
-                \        'debug': 'default',
-                \        'ffi': 'default',
-                \        'io': 'default',
-                \        'jit': 'default',
-                \        'math': 'default',
-                \        'os': 'default',
-                \        'package': 'default',
-                \        'string': 'default',
-                \        'table': 'default',
-                \        'table.clear': 'default',
-                \        'table.new': 'default',
-                \        'utf8': 'default',
-                \      },
-                \      'path': ['?.lua', '?/init.lua'],
-                \      'version': 'LuaJIT',
-                \      'pathStrict': v:false,
-                \    },
-                \    'hover': {
-                \      'enable': v:true,
-                \      'viewNumber': v:true,
-                \      'viewString': v:true,
-                \      'viewStringMax': 1000
-                \    },
-                \    'semantic': {
-                \      'enable': v:true,
-                \      'annotation': v:true,
-                \      'keyword': v:true,
-                \      'variable': v:true,
-                \    },
-                \    'signatureHelp': {
-                \      'enable': v:true,
-                \    },
-                \    'workspace': {
-                \      'ignoreDir': [],
-                \      'library': [
-                \        '/usr/local/share/nvim/runtime/lua',
-                \        '/usr/share/nvim/runtime/lua',
-                \        '~/.local/share/nvim/lazy',
-                \        '${3rd}/luv/library',
-                \      ],
-                \      'maxPreload': 1000,
-                \      'preloadFileSize': 100,
-                \      'useGitIgnore': v:true
-                \    }
-                \  }
-                \}
+  let g:vim_lsp_settings_lua_language_server_workspace_config = {
+        \  'Lua': {
+        \    'color': {
+        \      'mode': 'Semantic',
+        \    },
+        \    'completion': {
+        \      'callSnippet': 'Replace',
+        \      'displayContext': 20,
+        \      'showParams': v:true,
+        \      'showWord': 'Fallback',
+        \      'enable': v:true,
+        \      'keywordSnippet': 'Replace',
+        \    },
+        \    'diagnostics': {
+        \      'enable': v:true,
+        \      'globals': [
+        \          'vim',
+        \      ],
+        \      'ignoredFiles': 'Opened',
+        \      'workspaceEvent': 'OnChanged',
+        \    },
+        \    'hint': {
+        \      'arrayIndex': 'Enable',
+        \      'enable': v:true,
+        \      'setType': v:false,
+        \    },
+        \    'runtime': {
+        \      'builtin': {
+        \        'basic': 'default',
+        \        'bit': 'default',
+        \        'bit32': 'default',
+        \        'builtin': 'default',
+        \        'coroutine': 'default',
+        \        'debug': 'default',
+        \        'ffi': 'default',
+        \        'io': 'default',
+        \        'jit': 'default',
+        \        'math': 'default',
+        \        'os': 'default',
+        \        'package': 'default',
+        \        'string': 'default',
+        \        'table': 'default',
+        \        'table.clear': 'default',
+        \        'table.new': 'default',
+        \        'utf8': 'default',
+        \      },
+        \      'path': ['?.lua', '?/init.lua'],
+        \      'version': 'LuaJIT',
+        \      'pathStrict': v:false,
+        \    },
+        \    'hover': {
+        \      'enable': v:true,
+        \      'viewNumber': v:true,
+        \      'viewString': v:true,
+        \      'viewStringMax': 1000
+        \    },
+        \    'semantic': {
+        \      'enable': v:true,
+        \      'annotation': v:true,
+        \      'keyword': v:true,
+        \      'variable': v:true,
+        \    },
+        \    'signatureHelp': {
+        \      'enable': v:true,
+        \    },
+        \    'workspace': {
+        \      'ignoreDir': [],
+        \      'library': [
+        \        '/usr/local/share/nvim/runtime/lua',
+        \        '/usr/share/nvim/runtime/lua',
+        \        '~/.local/share/nvim/lazy',
+        \        '${3rd}/luv/library',
+        \      ],
+        \      'maxPreload': 1000,
+        \      'preloadFileSize': 100,
+        \      'useGitIgnore': v:true
+        \    }
+        \  }
+        \}
 endif
 
 let g:asyncomplete_buffer_clear_cache = 1
-let g:asyncomplete_auto_completeopt = 0
+let g:asyncomplete_auto_popup = 0
+let g:asyncomplete_matchfuzzy = exists('*matchfuzzypos')
+let g:asyncomplete_auto_completeopt = 1
 
-set completeopt=menuone,noinsert,noselect,preview
+augroup vim_lsp_setup
+  au!
+  au User lsp_setup if executable('pylsp')
+        \ | call lsp#register_server({
+        \ 'name': 'pylsp',
+        \ 'cmd': {server_info->['pylsp']},
+        \ 'allowlist': ['python'],
+        \ 'workspace_config': {
+        \   'pylsp': {
+        \     'plugins': {
+        \       'pycodestyle': {
+        \         'enabled': v:false,
+        \       },
+        \     },
+        \   },
+        \  },
+        \ })
+        \ | endif
 
-augroup pylsp_init
-    au!
-    au User lsp_setup if executable('pylsp')
-                \ | call lsp#register_server({
-                \ 'name': 'pylsp',
-                \ 'cmd': {server_info->['pylsp']},
-                \ 'allowlist': ['python'],
-                \ 'workspace_config': {
-                \   'pylsp': {
-                \     'plugins': {
-                \       'pycodestyle': {
-                \         'enabled': v:false,
-                \       },
-                \     },
-                \   },
-                \  },
-                \ })
-                \ | endif
-augroup END
-augroup luals_init
-    au!
-    au User lsp_setup if executable('lua-language-server')
-                \ | call lsp#register_server({
-                \     'name': 'lua-language-server',
-                \     'cmd': {server_info->lsp_settings#get('lua-language-server', 'cmd', [lsp_settings#exec_path('lua-language-server')]+lsp_settings#get('lua-language-server', 'args', []))},
-                \     'root_uri':{server_info->lsp_settings#get('lua-language-server', 'root_uri', lsp_settings#root_uri('lua-language-server'))},
-                \     'initialization_options': lsp_settings#get('lua-language-server', 'initialization_options', v:null),
-                \     'allowlist': lsp_settings#get('lua-language-server', 'allowlist', ['lua']),
-                \     'blocklist': lsp_settings#get('lua-language-server', 'blocklist', []),
-                \     'config': lsp_settings#get('lua-language-server', 'config', lsp_settings#server_config('lua-language-server')),
-                \     'workspace_config': lsp_settings#get('lua-language-server', 'workspace_config', g:vim_lsp_settings_lua_language_server_workspace_config),
-                \     'semantic_highlight': lsp_settings#get('lua-language-server', 'semantic_highlight', {}),
-                \ })
-                \ | endif
-augroup END
-augroup html_lsp_init
-    au!
-    au User lsp_setup if executable('vscode-html-languageserver')
-                \ | call lsp#register_server({
-                \     'name': 'html-languageserver',
-                \     'cmd': {server_info->[&shell, &shellcmdflag, 'vscode-html-languageserver --stdio']},
-                \     'whitelist': ['html'],
-                \ })
-                \ | endif
-augroup END
-augroup css_ls_init
-    au!
-    au User lsp_setup if executable('vscode-css-languageserver')
-                \ | call lsp#register_server({
-                \     'name': 'css-languageserver',
-                \     'cmd': {server_info->[&shell, &shellcmdflag, 'vscode-css-languageserver --stdio']},
-                \     'whitelist': ['css', 'less', 'sass'],
-                \ })
-                \ | endif
-augroup END
-augroup bashls_init
-    au!
-    au User lsp_setup if executable('bash-language-server')
-                \ | call lsp#register_server({
-                \     'name': 'bash-language-server',
-                \     'cmd': {server_info->[&shell, &shellcmdflag, 'bash-language-server start']},
-                \     'allowlist': ['sh', 'bash'],
-                \ })
-                \ | endif
+  au User lsp_setup if executable('lua-language-server')
+        \ | call lsp#register_server({
+        \     'name': 'lua-language-server',
+        \     'cmd': {server_info->lsp_settings#get('lua-language-server', 'cmd', [lsp_settings#exec_path('lua-language-server')]+lsp_settings#get('lua-language-server', 'args', []))},
+        \     'root_uri':{server_info->lsp_settings#get('lua-language-server', 'root_uri', lsp_settings#root_uri('lua-language-server'))},
+        \     'initialization_options': lsp_settings#get('lua-language-server', 'initialization_options', v:null),
+        \     'allowlist': lsp_settings#get('lua-language-server', 'allowlist', ['lua']),
+        \     'blocklist': lsp_settings#get('lua-language-server', 'blocklist', []),
+        \     'config': lsp_settings#get('lua-language-server', 'config', lsp_settings#server_config('lua-language-server')),
+        \     'workspace_config': lsp_settings#get('lua-language-server', 'workspace_config', g:vim_lsp_settings_lua_language_server_workspace_config),
+        \     'semantic_highlight': lsp_settings#get('lua-language-server', 'semantic_highlight', {}),
+        \ })
+        \ | endif
+
+  au User lsp_setup if executable('vscode-html-languageserver')
+        \ | call lsp#register_server({
+        \     'name': 'html-languageserver',
+        \     'cmd': {server_info->[&shell, &shellcmdflag, 'vscode-html-languageserver --stdio']},
+        \     'whitelist': ['html'],
+        \ })
+        \ | endif
+
+  au User lsp_setup if executable('vscode-css-languageserver')
+        \ | call lsp#register_server({
+        \     'name': 'css-languageserver',
+        \     'cmd': {server_info->[&shell, &shellcmdflag, 'vscode-css-languageserver --stdio']},
+        \     'whitelist': ['css', 'less', 'sass'],
+        \ })
+        \ | endif
+
+  au User lsp_setup if executable('bash-language-server')
+        \ | call lsp#register_server({
+        \     'name': 'bash-language-server',
+        \     'cmd': {server_info->[&shell, &shellcmdflag, 'bash-language-server start']},
+        \     'allowlist': ['sh', 'bash'],
+        \ })
+        \ | endif
 augroup END
 
-augroup asyncomplete_clang
-    au!
-    au User asyncomplete_setup if executable('clang')
-                \ | call asyncomplete#register_source(
-                \ asyncomplete#sources#clang#get_source_options({
-                \     'config': {
-                \         'clang_path': '/usr/bin/clang',
-                \     }
-                \ }))
-                \ | endif
-augroup END
-augroup asyncomplete_necosyntax
-    au!
-    au User asyncomplete_setup call asyncomplete#register_source(
-                \ asyncomplete#sources#necosyntax#get_source_options({
-                \     'name': 'necosyntax',
-                \     'allowlist': ['*'],
-                \     'completor': function('asyncomplete#sources#necosyntax#completor'),
-                \ }))
-augroup END
-augroup asyncomplete_necovim
-    au!
-    au User asyncomplete_setup call asyncomplete#register_source(
-                \ asyncomplete#sources#necovim#get_source_options({
-                \     'name': 'necovim',
-                \     'allowlist': ['vim'],
-                \     'completor': function('asyncomplete#sources#necovim#completor'),
-                \ }))
-augroup END
-augroup asyncomplete_buffer
-    au!
-    au User asyncomplete_setup call asyncomplete#register_source(
-                \ asyncomplete#sources#buffer#get_source_options({
-                \     'name': 'buffer',
-                \     'allowlist': ['*'],
-                \     'completor': function('asyncomplete#sources#buffer#completor'),
-                \     'config': {
-                \        'max_buffer_size': 5000000,
-                \     },
-                \ }))
-augroup END
-augroup asyncomplete_file
-    au!
-    au User asyncomplete_setup call asyncomplete#register_source(
-                \ asyncomplete#sources#file#get_source_options({
-                \     'name': 'file',
-                \     'allowlist': ['*'],
-                \     'priority': 10,
-                \     'completor': function('asyncomplete#sources#file#completor')
-                \ }))
-augroup END
-augroup asyncomplete_gitcommit
-    au!
-    au User asyncomplete_setup call asyncomplete#register_source({
-                \     'name': 'gitcommit',
-                \     'whitelist': ['gitcommit'],
-                \     'priority': 10,
-                \     'completor': function('asyncomplete#sources#gitcommit#completor')
-                \ })
-augroup END
-augroup asyncomplete_zsh
-    au!
-    au User asyncomplete_setup if executable('zsh')
-                \ | call asyncomplete#register_source({
-                \     'name': 'zsh',
-                \     'allowlist': ['zsh'],
-                \     'triggers': {'*': ['-']},
-                \     'completor': function('asyncomplete#sources#zsh#completor')
-                \ })
-                \ | endif
+augroup asyncomplete_sources
+  au!
+  au User asyncomplete_setup if executable('clang')
+        \ | call asyncomplete#register_source(
+        \ asyncomplete#sources#clang#get_source_options({
+        \     'config': {
+        \         'clang_path': '/usr/bin/clang',
+        \     }
+        \ }))
+        \ | endif
+
+  au User asyncomplete_setup call asyncomplete#register_source(
+        \ asyncomplete#sources#necosyntax#get_source_options({
+        \     'name': 'necosyntax',
+        \     'allowlist': ['*'],
+        \     'completor': function('asyncomplete#sources#necosyntax#completor'),
+        \ }))
+
+  au User asyncomplete_setup call asyncomplete#register_source(
+        \ asyncomplete#sources#necovim#get_source_options({
+        \     'name': 'necovim',
+        \     'allowlist': ['vim'],
+        \     'completor': function('asyncomplete#sources#necovim#completor'),
+        \ }))
+
+  au User asyncomplete_setup call asyncomplete#register_source(
+        \ asyncomplete#sources#buffer#get_source_options({
+        \     'name': 'buffer',
+        \     'allowlist': ['*'],
+        \     'completor': function('asyncomplete#sources#buffer#completor'),
+        \     'config': {
+        \        'max_buffer_size': 5000000,
+        \     },
+        \ }))
+
+  au User asyncomplete_setup call asyncomplete#register_source(
+        \ asyncomplete#sources#file#get_source_options({
+        \     'name': 'file',
+        \     'allowlist': ['*'],
+        \     'priority': 10,
+        \     'completor': function('asyncomplete#sources#file#completor')
+        \ }))
+
+  au User asyncomplete_setup call asyncomplete#register_source({
+        \     'name': 'gitcommit',
+        \     'whitelist': ['gitcommit'],
+        \     'priority': 10,
+        \     'completor': function('asyncomplete#sources#gitcommit#completor')
+        \ })
+
+  au User asyncomplete_setup if executable('zsh')
+        \ | call asyncomplete#register_source({
+        \     'name': 'zsh',
+        \     'allowlist': ['zsh'],
+        \     'triggers': {'*': ['-']},
+        \     'completor': function('asyncomplete#sources#zsh#completor')
+        \ })
+        \ | endif
 augroup END
 
 function! s:on_lsp_buffer_enabled() abort
-    setlocal omnifunc=lsp#complete
-    setlocal signcolumn=yes
-    if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif
-    nmap <buffer> gd <plug>(lsp-definition)
-    nmap <buffer> gs <plug>(lsp-document-symbol-search)
-    nmap <buffer> gS <plug>(lsp-workspace-symbol-search)
-    nmap <buffer> gr <plug>(lsp-references)
-    nmap <buffer> gi <plug>(lsp-implementation)
-    nmap <buffer> gt <plug>(lsp-type-definition)
-    nmap <buffer> <leader>rn <plug>(lsp-rename)
-    nmap <buffer> [g <plug>(lsp-previous-diagnostic)
-    nmap <buffer> ]g <plug>(lsp-next-diagnostic)
-    nmap <buffer> K <plug>(lsp-hover)
-    nnoremap <buffer> <expr><c-f> lsp#scroll(+4)
-    nnoremap <buffer> <expr><c-d> lsp#scroll(-4)
+  setlocal omnifunc=lsp#complete signcolumn=yes
+  if exists('+tagfunc')
+    setlocal tagfunc=lsp#tagfunc
+  endif
+  nmap <buffer> gd <Plug>(lsp-definition)
+  nmap <buffer> gs <Plug>(lsp-document-symbol-search)
+  nmap <buffer> gS <Plug>(lsp-workspace-symbol-search)
+  nmap <buffer> gr <Plug>(lsp-references)
+  nmap <buffer> gi <Plug>(lsp-implementation)
+  nmap <buffer> gt <Plug>(lsp-type-definition)
+  nmap <buffer> <leader>rn <Plug>(lsp-rename)
+  nmap <buffer> [g <Plug>(lsp-previous-diagnostic)
+  nmap <buffer> ]g <Plug>(lsp-next-diagnostic)
+  nmap <buffer> K <Plug>(lsp-hover)
+  nnoremap <buffer> <expr><C-f> lsp#scroll(+4)
+  nnoremap <buffer> <expr><C-d> lsp#scroll(-4)
 
-    let g:lsp_format_sync_timeout = 1250
-    au! BufWritePre *.rs,*.go,*.lua,.vimrc,*.vim call execute('LspDocumentFormatSync')
+  let g:lsp_format_sync_timeout = 1250
 
-    " refer to doc to add more commands
+  augroup LSPFormat
+    au!
+    au BufWritePre *.rs,*.go,*.lua,.vimrc,*.vim call execute('LspDocumentFormatSync')
+  augroup END
+
+  " refer to doc to add more commands
 endfunction
 
 augroup lsp_install
-    au!
-    " call s:on_lsp_buffer_enabled only for languages that has the server registered.
-    au User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
-augroup END
-
-let g:user_emmet_mode='n'    "only enable normal mode functions.
-let g:user_emmet_leader_key='<Space>'
-let g:user_emmet_install_global = 0
-
-augroup emmet
-    au!
-    au FileType html,css,scss,less EmmetInstall
+  au!
+  au User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
 
 let g:airline_theme = 'onedark'
@@ -541,47 +493,48 @@ let g:airline_theme = 'onedark'
 nnoremap <leader>/ :%s/
 
 nnoremap <silent> <leader>fs :w<CR>
-nnoremap <leader>fS :w 
-nnoremap <silent> <leader>qq <CMD>qa<CR>
-nnoremap <silent> <leader>qQ <CMD>qa!<CR>
+nnoremap <leader>fS :w
+nnoremap <silent> <leader>qq :qa<CR>
+nnoremap <silent> <leader>qQ :qa!<CR>
 
 nnoremap <silent> <leader>fvs :so $MYVIMRC<CR>
 nnoremap <silent> <leader>fvv :so %<CR>
-nnoremap <silent> <leader>fvet <CMD>tabnew $MYVIMRC<CR>
-nnoremap <silent> <leader>fvee <CMD>ed $MYVIMRC<CR>
-nnoremap <silent> <leader>fves <CMD>split $MYVIMRC<CR>
-nnoremap <silent> <leader>fvev <CMD>vsplit $MYVIMRC<CR>
+nnoremap <silent> <leader>fvet :tabnew $MYVIMRC<CR>
+nnoremap <silent> <leader>fvee :ed $MYVIMRC<CR>
+nnoremap <silent> <leader>fves :split $MYVIMRC<CR>
+nnoremap <silent> <leader>fvev :vsplit $MYVIMRC<CR>
 
-nnoremap <silent> <leader>bd <CMD>bdel<CR>
-nnoremap <silent> <leader>bD <CMD>bdel!<CR>
-nnoremap <silent> <leader>bn <CMD>bNext<CR>
-nnoremap <silent> <leader>bp <CMD>bprev<CR>
+nnoremap <silent> <leader>bd :bdel<CR>
+nnoremap <silent> <leader>bD :bdel!<CR>
+nnoremap <silent> <leader>bn :bNext<CR>
+nnoremap <silent> <leader>bp :bprev<CR>
 
-nnoremap <silent> <leader>td <CMD>tabclose<CR>
-nnoremap <silent> <leader>tD <CMD>tabclose!<CR>
-nnoremap <silent> <leader>tn <CMD>tabNext<CR>
-nnoremap <silent> <leader>tp <CMD>tabprev<CR>
-nnoremap <leader>ta :tabnew 
-nnoremap <silent> <leader>tA <CMD>tabnew<CR>
+nnoremap <silent> <leader>td :tabclose<CR>
+nnoremap <silent> <leader>tD :tabclose!<CR>
+nnoremap <silent> <leader>tn :tabNext<CR>
+nnoremap <silent> <leader>tp :tabprev<CR>
+nnoremap <leader>ta :tabnew
+nnoremap <silent> <leader>tA :tabnew<CR>
 
-nnoremap <silent> <leader>ftt <CMD>NERDTreeFocus<CR>
-nnoremap <silent> <leader>ftq <CMD>NERDTreeClose<CR>
+nnoremap <silent> <leader>ftt :NERDTreeFocus<CR>
+nnoremap <silent> <leader>ftq :NERDTreeClose<CR>
 
 nnoremap <silent> <leader>fir :retab<CR>
 nnoremap <silent> <leader>fiR :retab!<CR>
 
-nnoremap <silent> <leader>Pu <CMD>PlugUpdate<CR>
-nnoremap <silent> <leader>PU <CMD>PlugUpgrade<CR>
-nnoremap <silent> <leader>Pc <CMD>PlugClean!<CR>
-nnoremap <silent> <leader>Pi <CMD>PlugInstall<CR>
+nnoremap <silent> <leader>Pu :PlugUpdate<CR>
+nnoremap <silent> <leader>PU :PlugUpgrade<CR>
+nnoremap <silent> <leader>Pc :PlugClean!<CR>
+nnoremap <silent> <leader>Pi :PlugInstall<CR>
 
-nnoremap <silent> <leader>wn <CMD>wincmd w<CR>
-nnoremap <silent> <leader>wp <CMD>wincmd p<CR>
-nnoremap <silent> <leader>w= <CMD>wincmd =<CR>
-nnoremap <silent> <leader>w+ <CMD>wincmd +<CR>
-nnoremap <silent> <leader>w- <CMD>wincmd -<CR>
-nnoremap <silent> <leader>wd <CMD>wincmd q<CR>
-nnoremap <silent> <Esc><Esc> <CMD>noh<CR>
+nnoremap <silent> <leader>wn :wincmd w<CR>
+nnoremap <silent> <leader>wp :wincmd p<CR>
+nnoremap <silent> <leader>w= :wincmd =<CR>
+nnoremap <silent> <leader>w+ :wincmd +<CR>
+nnoremap <silent> <leader>w- :wincmd -<CR>
+nnoremap <silent> <leader>wd :wincmd q<CR>
+nnoremap <leader>wss :split
+nnoremap <leader>wsv :vsplit
 
 " Sorting
 vnoremap <silent> <leader>s :sort<CR>
@@ -589,43 +542,43 @@ vnoremap <silent> <leader>S :sort!<CR>
 
 let s:paren_hl_on = 1
 function s:Highlight_Matching_Paren()
-    if s:paren_hl_on
-        match none
-        let s:paren_hl_on = 0
-    endif
+  if s:paren_hl_on
+    match none
+    let s:paren_hl_on = 0
+  endif
 
-    let c_lnum = line('.')
-    let c_col = col('.')
+  let c_lnum = line('.')
+  let c_col = col('.')
 
-    let c = getline(c_lnum)[c_col - 1]
-    let plist = split(&matchpairs, ':\|,')
-    let i = index(plist, c)
-    if i < 0
-        return
-    endif
-    if i % 2 == 0
-        let s_flags = 'nW'
-        let c2 = plist[i + 1]
-    else
-        let s_flags = 'nbW'
-        let c2 = c
-        let c = plist[i - 1]
-    endif
-    if c == '['
-        let c = '\['
-        let c2 = '\]'
-    endif
-    let s_skip ='synIDattr(synID(line("."), col("."), 0), "name") ' ..
-                \ '=~?  "string\\|comment"'
-    execute 'if' s_skip '| let s_skip = 0 | endif'
+  let c = getline(c_lnum)[c_col - 1]
+  let plist = split(&matchpairs, ':\|,')
+  let i = index(plist, c)
+  if i < 0
+    return
+  endif
+  if i % 2 == 0
+    let s_flags = 'nW'
+    let c2 = plist[i + 1]
+  else
+    let s_flags = 'nbW'
+    let c2 = c
+    let c = plist[i - 1]
+  endif
+  if c == '['
+    let c = '\['
+    let c2 = '\]'
+  endif
+  let s_skip ='synIDattr(synID(line("."), col("."), 0), "name") ' ..
+        \ '=~?  "string\\|comment"'
+  execute 'if' s_skip '| let s_skip = 0 | endif'
 
-    let [m_lnum, m_col] = searchpairpos(c, '', c2, s_flags, s_skip)
+  let [m_lnum, m_col] = searchpairpos(c, '', c2, s_flags, s_skip)
 
-    if m_lnum > 0 && m_lnum >= line('w0') && m_lnum <= line('w$')
-        exe 'match Search /\(\%' .. c_lnum .. 'l\%' .. c_col ..
-                    \ 'c\)\|\(\%' .. m_lnum .. 'l\%' .. m_col .. 'c\)/'
-        let s:paren_hl_on = 1
-    endif
+  if m_lnum > 0 && m_lnum >= line('w0') && m_lnum <= line('w$')
+    exe 'match Search /\(\%' .. c_lnum .. 'l\%' .. c_col ..
+          \ 'c\)\|\(\%' .. m_lnum .. 'l\%' .. m_col .. 'c\)/'
+    let s:paren_hl_on = 1
+  endif
 endfunction
 
 au CursorMoved,CursorMovedI * call s:Highlight_Matching_Paren()
@@ -633,89 +586,94 @@ au InsertEnter * match none
 
 let g:which_key_centered = 1
 let g:which_key_display_names = {
-            \   ' ': 'SPC',
-            \   '<CR>': 'RET',
-            \   '<BS>': 'BS',
-            \   '<C-H>': 'BS',
-            \   '<C-I>': 'TAB',
-            \   '<TAB>': 'TAB'
-            \ }
+      \   ' ': 'SPC',
+      \   '<CR>': 'RET',
+      \   '<BS>': 'BS',
+      \   '<C-H>': 'BS',
+      \   '<C-I>': 'TAB',
+      \   '<TAB>': 'TAB'
+      \ }
 
 let g:which_key_map_v = {
-            \    's': [':sort', 'Sort Selection'],
-            \    'S': [':sort', 'Sort Selection (Reversed)'],
-            \ }
+      \    's': [':sort', 'Sort Selection'],
+      \    'S': [':sort', 'Sort Selection (Reversed)'],
+      \ }
 let g:which_key_map_n = {
-            \    'b': {
-            \       'name': '+Buffer',
-            \       'n': [':bNext', 'Goto Next Buffer'],
-            \       'p': [':bprev', 'Goto Previous Buffer'],
-            \       'd': [':bd', 'Close Buffer'],
-            \       'D': [':bd!', 'Close Buffer Forcefully'],
-            \    },
-            \    'f': {
-            \       'name': '+File',
-            \       'i': {
-            \         'name': '+File Indent',
-            \         'r': [':%retab', 'Retab Whole File'],
-            \         'R': [':%retab', 'Retab Whole File (Forcefully)'],
-            \       },
-            \       'r': 'Prompt Replace (Whole File)',
-            \       's': [':w', 'Save File'],
-            \       'S': 'Save File (Prompt)',
-            \       't': {
-            \         'name': '+NERDTree',
-            \         't': [':NERDTreeFocus', 'Focus NERDTree'],
-            \         'q': [':NERDTreeClose', 'Close NERDTree'],
-            \       },
-            \       'v': {
-            \         'name': '+VimScript',
-            \         's': [':so $VIMRC', 'Source $MYVIMRC'],
-            \         'v': [':so %', 'Source Current File As VimScript'],
-            \         'e': {
-            \           'name': '+Edit Vim Files',
-            \           'e': [':ed $MYVIMRC', 'Edit In Same Buffer'],
-            \           't': [':tabnew $MYVIMRC', 'Edit In New Tab'],
-            \           's': [':split $MYVIMRC', 'Edit In Horizontal Split'],
-            \           'v': [':vsplit $MYVIMRC', 'Edit In Vertical Split'],
-            \         },
-            \       },
-            \    },
-            \    'q': {
-            \       'name': '+Quit',
-            \       'q': [':qa', 'Quit Vim'],
-            \       'Q': [':qa!', 'Quit Vim (Forcefully)'],
-            \    },
-            \    'P': {
-            \      'name': '+Plugins',
-            \      'u': [':PlugUpdate', 'Update Plugins'],
-            \      'U': [':PlugUpgrade', 'Upgrade vim-plug'],
-            \      'i': [':PlugInstall', 'Install Plugins'],
-            \      'c': [':PlugClean!', 'Clean Unused Plugins'],
-            \    },
-            \    't': {
-            \      'name': '+Tabs',
-            \      'A': [':tabnew', 'Open New Tab'],
-            \      'a': 'Open New Tab (Prompt)',
-            \      'D': [':tabc!', 'Close Tab Forcefully'],
-            \      'd': [':tabc', 'Close Tab'],
-            \      'n': [':tabN', 'Goto Next Tab'],
-            \      'p': [':tabp', 'Goto Previous Tab'],
-            \    },
-            \    'w': {
-            \        'name': '+Window',
-            \        's': {
-            \           'name': '+Split',
-            \           's': 'Split Buffer Horizontally (Prompt)',
-            \           'v': 'Split Buffer Vertically (Prompt)',
-            \           'S': [':split', 'Split Buffer Horizontally'],
-            \           'V': [':vsplit', 'Split Buffer Vertically'],
-            \           'n': [':wincmd w', 'Switch To Next Window'],
-            \        },
-            \    },
-            \ }
+      \    'b': {
+      \       'name': '+Buffer',
+      \       'n': [':bNext', 'Goto Next Buffer'],
+      \       'p': [':bprev', 'Goto Previous Buffer'],
+      \       'd': [':bd', 'Close Buffer'],
+      \       'D': [':bd!', 'Close Buffer Forcefully'],
+      \    },
+      \    'f': {
+      \       'name': '+File',
+      \       'i': {
+      \         'name': '+File Indent',
+      \         'r': [':%retab', 'Retab Whole File'],
+      \         'R': [':%retab', 'Retab Whole File (Forcefully)'],
+      \       },
+      \       'r': 'Prompt Replace (Whole File)',
+      \       's': [':w', 'Save File'],
+      \       'S': 'Save File (Prompt)',
+      \       't': {
+      \         'name': '+NERDTree',
+      \         't': [':NERDTreeFocus', 'Focus NERDTree'],
+      \         'q': [':NERDTreeClose', 'Close NERDTree'],
+      \       },
+      \       'v': {
+      \         'name': '+VimScript',
+      \         's': [':so $VIMRC', 'Source $MYVIMRC'],
+      \         'v': [':so %', 'Source Current File As VimScript'],
+      \         'e': {
+      \           'name': '+Edit Vim Files',
+      \           'e': [':ed $MYVIMRC', 'Edit In Same Buffer'],
+      \           't': [':tabnew $MYVIMRC', 'Edit In New Tab'],
+      \           's': [':split $MYVIMRC', 'Edit In Horizontal Split'],
+      \           'v': [':vsplit $MYVIMRC', 'Edit In Vertical Split'],
+      \         },
+      \       },
+      \    },
+      \    'q': {
+      \       'name': '+Quit',
+      \       'q': [':qa', 'Quit Vim'],
+      \       'Q': [':qa!', 'Quit Vim (Forcefully)'],
+      \    },
+      \    'P': {
+      \      'name': '+Plugins',
+      \      'u': [':PlugUpdate', 'Update Plugins'],
+      \      'U': [':PlugUpgrade', 'Upgrade vim-plug'],
+      \      'i': [':PlugInstall', 'Install Plugins'],
+      \      'c': [':PlugClean!', 'Clean Unused Plugins'],
+      \    },
+      \    't': {
+      \      'name': '+Tabs',
+      \      'A': [':tabnew', 'Open New Tab'],
+      \      'a': 'Open New Tab (Prompt)',
+      \      'D': [':tabc!', 'Close Tab Forcefully'],
+      \      'd': [':tabc', 'Close Tab'],
+      \      'n': [':tabN', 'Goto Next Tab'],
+      \      'p': [':tabp', 'Goto Previous Tab'],
+      \    },
+      \    'w': {
+      \        'name': '+Window',
+      \        's': {
+      \           'name': '+Split',
+      \           's': 'Split Buffer Horizontally (Prompt)',
+      \           'v': 'Split Buffer Vertically (Prompt)',
+      \           'S': [':split', 'Split Buffer Horizontally'],
+      \           'V': [':vsplit', 'Split Buffer Vertically'],
+      \           'n': [':wincmd w', 'Switch To Next Window'],
+      \        },
+      \    },
+      \ }
 
 call which_key#register(' ', 'g:which_key_map_n', 'n')
+
+augroup CustomIndent
+  au!
+  au FileType lua,c,cpp,vim setlocal ts=2 sts=2 sw=2 et ai si sta ci pi
+augroup END
 
 hi default link WhichKey          Function
 hi default link WhichKeyGroup     Keyword
