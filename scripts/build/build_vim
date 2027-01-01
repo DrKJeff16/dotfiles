@@ -21,7 +21,6 @@ DATAROOTDIR="${TARGET_PFX}/share"
 DOC_D="${DATAROOTDIR}/doc"
 INFO_D="${DATAROOTDIR}/info"
 MAN_D="${DATAROOTDIR}/man"
-MAKECMD="make -j${NPROC} -l$((NPROC + 1)) VIMRUNTIMEDIR=${VIMRT}"
 
 error() {
     local TXT=("$@")
@@ -130,49 +129,19 @@ _pull() {
 _configure() {
     ./configure \
         --datarootdir="${DATAROOTDIR}" \
-        --disable-arabic \
-        --disable-darwin \
-        --disable-farsi \
-        --disable-gnome-check \
-        --disable-gtk2-check \
-        --disable-gtktest \
-        --disable-motif-check \
-        --disable-rightleft \
-        --disable-selinux \
+        --disable-{darwin,farsi,gtktest,rightleft,selinux,smack,gtk2-check,gnome-check,motif-check} \
         --docdir="${DOC_D}" \
-        --enable-cscope \
-        --enable-fail-if-missing \
-        --enable-fontset \
-        --enable-gtk3-check \
-        --enable-gui='gtk3' \
-        --enable-luainterp=dynamic \
-        --enable-multibyte \
-        --enable-perlinterp=dynamic \
-        --enable-python3interp=dynamic \
-        --enable-rubyinterp=dynamic \
-        --enable-socketserver \
-        --enable-tclinterp=dynamic \
-        --enable-terminal \
-        --enable-wayland-focus-steal \
-        --enable-year2038 \
+        --enable-{autoservername,cscope,fail-if-missing,fontset,gtk{3,4}-check,multibyte,pixman,terminal,xim,year2038,gui='gtk3',{lua,python3,ruby,perl,tcl}interp='yes'} \
         --infodir="${INFO_D}" \
         --mandir="${MAN_D}" \
         --prefix="${TARGET_PFX}" \
-        --prefix=/usr/local \
-        --sysconfdir="/etc" \
-        --with-features=huge \
-        --with-lua-prefix=/usr \
-        --with-luajit \
-        --with-python3-config-dir="$(python3-config --configdir)" \
-        --with-wayland \
-        --without-gnome \
-        --without-x \
-        --with-compiledby='DrKJeff16' \
-        VIMRUNTIMEDIR="${VIMRT}"
+        --sysconfdir='/etc' \
+        --with{out-{gnome,x},-{lua-prefix='/usr',python3-config-dir="$(python3-config --configdir)",compiledby="${USER:-DrKJeff16}",features="huge",luajit,wayland}} \
+        VIMRUNTIMEDIR="${VIMRT}" || return 1
 
     CONFIGURED=1
 
-    return $?
+    return 0
 }
 
 _verify_configured() {
@@ -223,7 +192,7 @@ _pull
 
 make -j"${NPROC}" -l"${NPROC}" distclean || die 1 "\`make distclean\` failed"
 
-_configure
+_configure || die 1 "Error while configuring"
 _drop_fortify
 EC=$?
 
