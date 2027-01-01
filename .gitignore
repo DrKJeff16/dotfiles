@@ -2,10 +2,10 @@
 .deprecated/
 
 # Patching
-patches/
-.patches/
-*.patch
 *.diff
+*.patch
+.patches/
+patches/
 
 # Compressed Data
 *.7z
@@ -23,14 +23,14 @@ patches/
 *.zst
 
 # Compilation Artifacts
-*.o
-*.so
-*.obj
-*.out
-*.i
-*.s
 *.a
 *.as
+*.i
+*.o
+*.obj
+*.out
+*.s
+*.so
 
 # Environment
 .env
@@ -49,9 +49,12 @@ patches/
 *.pacnew
 *.pacsave
 
-# LuaRocks Files
-upload_config.lua
-
 # History Files
-.*_history
 *_history
+.*_history
+
+# Python
+Pipfile
+Pipfile.lock
+uv.lock
+requirements.txt
